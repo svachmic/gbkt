@@ -1,0 +1,1423 @@
+---
+import PixelIcon from './PixelIcon.astro';
+---
+
+<section id="top" class="hero section">
+  <div class="container hero-grid">
+    <!-- Left: Loud 80s/90s/00s Headline & Action Lockup -->
+    <div class="hero-copy">
+      <div class="hero-tag-row">
+        <span class="px-badge badge-subtle">
+          <PixelIcon name="cartridge" size={14} />
+          DMG + GBC
+        </span>
+        <span class="px-badge badge-subtle">
+          <PixelIcon name="kotlin" size={14} />
+          KOTLIN DSL
+        </span>
+        <span class="px-badge badge-lime">
+          <PixelIcon name="bolt" size={14} />
+          REAL .GB ROMS
+        </span>
+      </div>
+
+      <h1 id="main-content" tabindex="-1" class="hero-title">
+        <span class="title-line">8-BIT SILICON.</span>
+        <span class="title-line title-pop-lime">MODERN KOTLIN.</span>
+        <span class="title-line">ZERO C PAIN.</span>
+      </h1>
+
+      <p class="hero-lead">
+        <strong>gbkt</strong> is a retro-native Game Boy &amp; Game Boy Color framework where you write
+        expressive, type-safe Kotlin DSL — and our 12-pass IR compiler automatically allocates ROM banks,
+        VRAM, OAM, and compiles clean GBDK C into real playable <code>.gb</code> &amp; <code>.gbc</code> cartridges.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#quickstart" class="px-btn px-btn--primary">
+          <PixelIcon name="cartridge" size={20} />
+          <span>Insert Cartridge</span>
+        </a>
+        <a href="#dsl-vs-c" class="px-btn px-btn--secondary">
+          <PixelIcon name="kotlin" size={20} />
+          <span>See Kotlin vs C</span>
+        </a>
+        <a
+          href="https://github.com/svachmic/gbkt"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-btn px-btn--ghost"
+        >
+          <PixelIcon name="github" size={20} />
+          <span>Star Repo</span>
+        </a>
+      </div>
+
+      <!-- Quick Copy Command -->
+      <div class="cli-bar pixel-card">
+        <div class="cli-prompt">
+          <span class="cli-chevron" aria-hidden="true">&gt;_</span>
+          <code>./gradlew buildRom &amp;&amp; ./gradlew runEmulator</code>
+        </div>
+        <button
+          type="button"
+          class="cli-copy-btn"
+          data-copy-text="./gradlew buildRom && ./gradlew runEmulator"
+          aria-label="Copy Gradle build and run command"
+        >
+          <span class="icon-copy"><PixelIcon name="copy" size={16} /></span>
+          <span class="icon-check" hidden><PixelIcon name="check" size={16} /></span>
+          <span class="copy-label">Copy</span>
+        </button>
+      </div>
+
+      <!-- Hardware Spec Strip -->
+      <dl class="spec-strip">
+        <div class="spec-chip">
+          <dt>DISPLAY</dt>
+          <dd>160×144 PX</dd>
+        </div>
+        <div class="spec-chip">
+          <dt>CPU CLOCK</dt>
+          <dd>4.19 MHz</dd>
+        </div>
+        <div class="spec-chip">
+          <dt>COMPILER</dt>
+          <dd>12 IR PASSES</dd>
+        </div>
+        <div class="spec-chip">
+          <dt>LICENSE</dt>
+          <dd>MPL-2.0</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Right: Interactive Playable Pixel Game Boy Color Handheld -->
+    <div class="hero-stage">
+      <div class="gbc-shell" aria-label="Interactive gbkt Game Boy Color preview">
+        <!-- Top Cartridge Ridge -->
+        <div class="gbc-top-bar">
+          <span class="gbc-comm-port">◄ OFF·ON ►</span>
+          <span class="gbc-model-stamp">MODEL CGB-KT-01</span>
+        </div>
+
+        <!-- Screen Bezel -->
+        <div class="gbc-bezel">
+          <div class="bezel-header">
+            <span class="bezel-lines" aria-hidden="true"></span>
+            <span class="bezel-caption">DOT MATRIX WITH KOTLIN SOUND</span>
+            <span class="bezel-lines" aria-hidden="true"></span>
+          </div>
+
+          <div class="bezel-body">
+            <div class="battery-col">
+              <span class="battery-led" aria-hidden="true"></span>
+              <span class="battery-text">BATTERY</span>
+            </div>
+
+            <div class="lcd-frame">
+              <canvas
+                id="gbkt-hero-canvas"
+                width="160"
+                height="144"
+                tabindex="0"
+                role="application"
+                aria-label="Interactive 160 by 144 pixel gbkt Game Boy screen. Use arrow keys or on-screen D-Pad to move, Space or A to jump and collect coins, X or B to switch hardware view modes."
+              ></canvas>
+              <div class="lcd-scanlines" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="bezel-footer">
+            <span class="gb-brand">GAME BOY</span>
+            <span class="gbc-color-letters" aria-label="COLOR">
+              <span class="cl-c">C</span><span class="cl-o1">O</span><span class="cl-l">L</span><span class="cl-o2">O</span><span class="cl-r">R</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Live Kotlin DSL Execution Strip -->
+        <div class="dsl-telemetry" aria-live="off">
+          <span class="telemetry-pill">LIVE DSL</span>
+          <code id="dsl-live-line">runIf(dpad.right.held) &#123; player.x += 2 &#125;</code>
+        </div>
+
+        <!-- Physical Pixel Controls -->
+        <div class="gbc-controls">
+          <!-- Tactile Cross D-Pad -->
+          <div class="dpad-cluster" role="group" aria-label="D-Pad directional controls">
+            <button type="button" class="dpad-btn dpad-up" data-gb-btn="up" aria-label="Move Up">▲</button>
+            <button type="button" class="dpad-btn dpad-left" data-gb-btn="left" aria-label="Move Left">◀</button>
+            <span class="dpad-center" aria-hidden="true"></span>
+            <button type="button" class="dpad-btn dpad-right" data-gb-btn="right" aria-label="Move Right">▶</button>
+            <button type="button" class="dpad-btn dpad-down" data-gb-btn="down" aria-label="Move Down">▼</button>
+          </div>
+
+          <!-- A / B Arcade Buttons -->
+          <div class="ab-cluster" role="group" aria-label="Action buttons">
+            <div class="ab-wrap ab-b-wrap">
+              <button type="button" class="ab-btn" data-gb-btn="b" aria-label="B button: Cycle LCD mode">B</button>
+              <span class="ab-hint">MODE</span>
+            </div>
+            <div class="ab-wrap ab-a-wrap">
+              <button type="button" class="ab-btn" data-gb-btn="a" aria-label="A button: Jump and collect">A</button>
+              <span class="ab-hint">JUMP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SELECT / START + Speaker Grille -->
+        <div class="gbc-bottom-row">
+          <div class="pill-buttons">
+            <button type="button" class="pill-btn" data-gb-btn="select" aria-label="Select: Toggle 8-bit chiptune sound" aria-pressed="false">
+              <span class="pill-cap"></span>
+              <span class="pill-label" id="sfx-pill-label">SFX: OFF</span>
+            </button>
+            <button type="button" class="pill-btn" data-gb-btn="start" aria-label="Start: Replay boot logo">
+              <span class="pill-cap"></span>
+              <span class="pill-label">BOOT</span>
+            </button>
+          </div>
+
+          <div class="speaker-grille" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="stage-caption">
+        <PixelIcon name="dpad" size={16} />
+        <span><strong>PLAYABLE 160×144 LCD:</strong> Click D-Pad / A / B or focus screen &amp; use Arrow Keys + Space!</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Copy buttons across the page (wired once here)
+  const liveAnnouncer = document.getElementById('live-announcer');
+  document.addEventListener('click', async (event) => {
+    const target = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-copy-text]');
+    if (!target) return;
+    const text = target.dataset.copyText;
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      return;
+    }
+    const copyIcon = target.querySelector<HTMLElement>('.icon-copy');
+    const checkIcon = target.querySelector<HTMLElement>('.icon-check');
+    const label = target.querySelector<HTMLElement>('.copy-label');
+    if (copyIcon && checkIcon && label) {
+      copyIcon.hidden = true;
+      checkIcon.hidden = false;
+      label.textContent = 'Copied!';
+      setTimeout(() => {
+        copyIcon.hidden = false;
+        checkIcon.hidden = true;
+        label.textContent = 'Copy';
+      }, 1800);
+    }
+    if (liveAnnouncer) {
+      liveAnnouncer.textContent = '';
+      requestAnimationFrame(() => {
+        liveAnnouncer.textContent = 'Command copied to clipboard';
+      });
+    }
+  });
+
+  // =========================================================================
+  // INTERACTIVE 160x144 PIXEL-PERFECT GAME BOY COLOR HERO DEMO
+  // =========================================================================
+  const canvas = document.getElementById('gbkt-hero-canvas') as HTMLCanvasElement | null;
+  const dslLineEl = document.getElementById('dsl-live-line');
+  const sfxLabelEl = document.getElementById('sfx-pill-label');
+
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const W = 160;
+    const H = 144;
+
+    // 3 Hardware LCD color maps synced with the site palette switcher
+    type LcdColors = {
+      sky: string;
+      skyBand: string;
+      cloud: string;
+      groundTop: string;
+      groundBody: string;
+      groundDark: string;
+      heroMain: string;
+      heroAccent: string;
+      heroVisor: string;
+      coinMain: string;
+      coinHi: string;
+      hudBg: string;
+      hudText: string;
+      grid: string;
+      accent: string;
+    };
+
+    const LCD_PALETTES: Record<string, LcdColors> = {
+      gbc: {
+        sky: '#141038',
+        skyBand: '#1f1754',
+        cloud: '#3e2d8c',
+        groundTop: '#b6ff00',
+        groundBody: '#4d28b5',
+        groundDark: '#1c104a',
+        heroMain: '#00f0ff',
+        heroAccent: '#ff1e8e',
+        heroVisor: '#ffe600',
+        coinMain: '#ffe600',
+        coinHi: '#ffffff',
+        hudBg: '#09061a',
+        hudText: '#b6ff00',
+        grid: 'rgba(0, 240, 255, 0.35)',
+        accent: '#ff1e8e',
+      },
+      dmg: {
+        sky: '#9bbc0f',
+        skyBand: '#8bac0f',
+        cloud: '#8bac0f',
+        groundTop: '#306230',
+        groundBody: '#306230',
+        groundDark: '#0f380f',
+        heroMain: '#0f380f',
+        heroAccent: '#306230',
+        heroVisor: '#9bbc0f',
+        coinMain: '#0f380f',
+        coinHi: '#8bac0f',
+        hudBg: '#0f380f',
+        hudText: '#9bbc0f',
+        grid: 'rgba(15, 56, 15, 0.4)',
+        accent: '#306230',
+      },
+      y2k: {
+        sky: '#1a2778',
+        skyBand: '#2638a8',
+        cloud: '#5674f5',
+        groundTop: '#ffe600',
+        groundBody: '#e6005c',
+        groundDark: '#0e0c18',
+        heroMain: '#ffffff',
+        heroAccent: '#ffe600',
+        heroVisor: '#00f0ff',
+        coinMain: '#a6f000',
+        coinHi: '#ffffff',
+        hudBg: '#0e0c18',
+        hudText: '#ffe600',
+        grid: 'rgba(255, 230, 0, 0.4)',
+        accent: '#00f0ff',
+      },
+    };
+
+    // Tiny Web Audio 8-bit Pulse Channel 1 synth (muted by default!)
+    let sfxEnabled = false;
+    let audioCtx: AudioContext | null = null;
+
+    function playChiptune(freq1: number, freq2: number, dur = 0.09) {
+      if (!sfxEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(freq1, now);
+        osc.frequency.setValueAtTime(freq2, now + dur * 0.45);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur);
+      } catch {
+        // Ignore Web Audio errors
+      }
+    }
+
+    // Minimal crisp 3x5 pixel bitmap font for authentic 160x144 HUD text
+    const FONT_3X5: Record<string, string[]> = {
+      '0': ['111', '101', '101', '101', '111'],
+      '1': ['010', '110', '010', '010', '111'],
+      '2': ['111', '001', '111', '100', '111'],
+      '3': ['111', '001', '111', '001', '111'],
+      '4': ['101', '101', '111', '001', '001'],
+      '5': ['111', '100', '111', '001', '111'],
+      '6': ['111', '100', '111', '101', '111'],
+      '7': ['111', '001', '010', '010', '010'],
+      '8': ['111', '101', '111', '101', '111'],
+      '9': ['111', '101', '111', '001', '111'],
+      'A': ['111', '101', '111', '101', '101'],
+      'B': ['110', '101', '110', '101', '110'],
+      'C': ['111', '100', '100', '100', '111'],
+      'D': ['110', '101', '101', '101', '110'],
+      'E': ['111', '100', '110', '100', '111'],
+      'F': ['111', '100', '110', '100', '100'],
+      'G': ['111', '100', '101', '101', '111'],
+      'H': ['101', '101', '111', '101', '101'],
+      'I': ['111', '010', '010', '010', '111'],
+      'K': ['101', '101', '110', '101', '101'],
+      'L': ['100', '100', '100', '100', '111'],
+      'M': ['101', '111', '111', '101', '101'],
+      'N': ['111', '101', '101', '101', '101'],
+      'O': ['111', '101', '101', '101', '111'],
+      'P': ['111', '101', '111', '100', '100'],
+      'R': ['110', '101', '110', '101', '101'],
+      'S': ['111', '100', '111', '001', '111'],
+      'T': ['111', '010', '010', '010', '010'],
+      'U': ['101', '101', '101', '101', '111'],
+      'V': ['101', '101', '101', '101', '010'],
+      'W': ['101', '101', '111', '111', '101'],
+      'X': ['101', '101', '010', '101', '101'],
+      'Y': ['101', '101', '010', '010', '010'],
+      ':': ['000', '010', '000', '010', '000'],
+      '+': ['000', '010', '111', '010', '000'],
+      '/': ['001', '001', '010', '100', '100'],
+      '.': ['000', '000', '000', '000', '010'],
+      ' ': ['000', '000', '000', '000', '000'],
+    };
+
+    function drawPixelText(c: CanvasRenderingContext2D, text: string, x: number, y: number, color: string, scale = 1) {
+      c.fillStyle = color;
+      let cx = Math.floor(x);
+      for (const ch of text.toUpperCase()) {
+        const glyph = FONT_3X5[ch] || FONT_3X5[' '];
+        for (let row = 0; row < glyph.length; row++) {
+          for (let col = 0; col < glyph[row].length; col++) {
+            if (glyph[row][col] === '1') {
+              c.fillRect(cx + col * scale, Math.floor(y) + row * scale, scale, scale);
+            }
+          }
+        }
+        cx += 4 * scale;
+      }
+    }
+
+    // Game state (authentic 8-bit integer coordinates!)
+    const GROUND_Y = 112;
+    const player = {
+      x: 36,
+      y: GROUND_Y - 16,
+      vy: 0,
+      facing: 1,
+      onGround: true,
+      walkTick: 0,
+    };
+
+    const platforms = [
+      { x: 96, y: 86, w: 40, h: 8 },
+      { x: 24, y: 66, w: 32, h: 8 },
+    ];
+
+    const coins = [
+      { x: 112, y: 74, alive: true, respawn: 0 },
+      { x: 36, y: 54, alive: true, respawn: 0 },
+      { x: 132, y: 100, alive: true, respawn: 0 },
+    ];
+
+    const sparks: Array<{ x: number; y: number; dx: number; dy: number; life: number }> = [];
+    const popups: Array<{ x: number; y: number; life: number }> = [];
+
+    let score = 0;
+    let frame = 0;
+    let mode: 'play' | 'oam' | 'boot' = 'play';
+    let bootY = -20;
+
+    const held = { left: false, right: false, up: false, down: false };
+
+    function setDsl(line: string) {
+      if (dslLineEl) dslLineEl.textContent = line;
+    }
+
+    function triggerJump() {
+      if (mode === 'boot') {
+        mode = 'play';
+        setDsl('start = scene("gameplay") { ... }');
+        playChiptune(523, 784, 0.12);
+        return;
+      }
+      if (player.onGround) {
+        player.vy = -5.2;
+        player.onGround = false;
+        setDsl('runIf(buttons.a.pressed) { player.vy = -8 }');
+        playChiptune(330, 660, 0.08);
+      } else {
+        // Spawn a crisp pixel dash spark
+        sparks.push({ x: player.x + 6, y: player.y + 8, dx: player.facing * 2, dy: -1, life: 14 });
+        setDsl('soundEffect { preset(SoundPreset.JUMP) }');
+        playChiptune(440, 587, 0.06);
+      }
+    }
+
+    function cycleMode() {
+      if (mode === 'play') {
+        mode = 'oam';
+        setDsl('oamBudget { showSprites(); maxSprites(40) }');
+      } else if (mode === 'oam') {
+        mode = 'boot';
+        bootY = -20;
+        setDsl('config { target(GbcTarget.GBC_COMPATIBLE) }');
+      } else {
+        mode = 'play';
+        setDsl('goto(gameplayScene)');
+      }
+      playChiptune(660, 880, 0.07);
+    }
+
+    function replayBoot() {
+      mode = 'boot';
+      bootY = -20;
+      setDsl('game("gbkt") { cartridge(Cartridge.MBC1) }');
+      playChiptune(523, 1046, 0.14);
+    }
+
+    function toggleSfx(btn?: HTMLButtonElement | null) {
+      sfxEnabled = !sfxEnabled;
+      if (sfxLabelEl) sfxLabelEl.textContent = sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+      if (btn) btn.setAttribute('aria-pressed', String(sfxEnabled));
+      if (sfxEnabled) {
+        playChiptune(523, 1046, 0.12);
+        setDsl('val coinSfx by soundEffect { preset(COIN) }');
+      }
+    }
+
+    // Wire physical console buttons (pointer + click)
+    const gbButtons = document.querySelectorAll<HTMLButtonElement>('[data-gb-btn]');
+    for (const btn of gbButtons) {
+      const action = btn.dataset.gbBtn;
+      if (action === 'left' || action === 'right' || action === 'up' || action === 'down') {
+        const press = () => {
+          held[action] = true;
+          if (action === 'up') triggerJump();
+          if (action === 'right') setDsl('runIf(dpad.right.held) { player.x += 2 }');
+          if (action === 'left') setDsl('runIf(dpad.left.held) { player.x -= 2 }');
+          if (action === 'down') setDsl('runIf(dpad.down.held) { player.y += 1 }');
+        };
+        const release = () => {
+          held[action] = false;
+        };
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          press();
+        });
+        btn.addEventListener('pointerup', release);
+        btn.addEventListener('pointerleave', release);
+        btn.addEventListener('pointercancel', release);
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            press();
+          }
+        });
+        btn.addEventListener('keyup', release);
+      } else if (action === 'a') {
+        btn.addEventListener('click', triggerJump);
+      } else if (action === 'b') {
+        btn.addEventListener('click', cycleMode);
+      } else if (action === 'start') {
+        btn.addEventListener('click', replayBoot);
+      } else if (action === 'select') {
+        btn.addEventListener('click', () => toggleSfx(btn));
+      }
+    }
+
+    // Keyboard controls when canvas is focused
+    canvas.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+        e.preventDefault();
+        held.right = true;
+        setDsl('runIf(dpad.right.held) { player.x += 2 }');
+      } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        e.preventDefault();
+        held.left = true;
+        setDsl('runIf(dpad.left.held) { player.x -= 2 }');
+      } else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ' || e.key === 'z' || e.key === 'Z') {
+        e.preventDefault();
+        triggerJump();
+      } else if (e.key === 'x' || e.key === 'X') {
+        e.preventDefault();
+        cycleMode();
+      }
+    });
+
+    canvas.addEventListener('keyup', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') held.right = false;
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') held.left = false;
+    });
+
+    function isPaused(): boolean {
+      if (document.documentElement.dataset.motion === 'paused') return true;
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function updatePhysics() {
+      frame++;
+
+      if (mode === 'boot') {
+        if (bootY < 52) {
+          bootY += 1.5;
+          if (bootY >= 52) {
+            playChiptune(1046, 2093, 0.14);
+          }
+        }
+        return;
+      }
+
+      // Gentle auto-demo patrol if user isn't pressing anything (stops on user input!)
+      const userMoving = held.left || held.right;
+      if (held.right) {
+        player.x += 1.75;
+        player.facing = 1;
+        player.walkTick++;
+      } else if (held.left) {
+        player.x -= 1.75;
+        player.facing = -1;
+        player.walkTick++;
+      } else if (!isPaused()) {
+        // Subtle idle breathing / occasional autonomous demo hop
+        if (frame % 150 === 0 && player.onGround) {
+          player.vy = -4.6;
+          player.onGround = false;
+        }
+      }
+
+      if (userMoving) {
+        player.x = Math.max(4, Math.min(W - 16, player.x));
+      }
+
+      // Gravity & platform landing
+      const prevBottom = player.y + 16;
+      player.vy += 0.28;
+      player.y += player.vy;
+      player.onGround = false;
+
+      if (player.vy >= 0) {
+        for (const p of platforms) {
+          const withinX = player.x + 10 > p.x && player.x + 2 < p.x + p.w;
+          if (withinX && prevBottom <= p.y + 2 && player.y + 16 >= p.y) {
+            player.y = p.y - 16;
+            player.vy = 0;
+            player.onGround = true;
+          }
+        }
+      }
+
+      if (player.y + 16 >= GROUND_Y) {
+        player.y = GROUND_Y - 16;
+        player.vy = 0;
+        player.onGround = true;
+      }
+
+      // Coins & pickups
+      for (const coin of coins) {
+        if (!coin.alive) {
+          coin.respawn--;
+          if (coin.respawn <= 0) coin.alive = true;
+          continue;
+        }
+        const dx = Math.abs((player.x + 6) - (coin.x + 4));
+        const dy = Math.abs((player.y + 8) - (coin.y + 4));
+        if (dx < 10 && dy < 12) {
+          coin.alive = false;
+          coin.respawn = 180;
+          score += 10;
+          setDsl(`runIf(hit(coin)) { score += 10 } // ${score}`);
+          playChiptune(987, 1318, 0.11);
+          popups.push({ x: coin.x - 2, y: coin.y - 4, life: 34 });
+          for (let i = 0; i < 6; i++) {
+            const ang = (Math.PI * 2 * i) / 6;
+            sparks.push({
+              x: coin.x + 4,
+              y: coin.y + 4,
+              dx: Math.cos(ang) * 1.4,
+              dy: Math.sin(ang) * 1.4 - 0.5,
+              life: 18,
+            });
+          }
+        }
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        sparks[i].x += sparks[i].dx;
+        sparks[i].y += sparks[i].dy;
+        sparks[i].life--;
+        if (sparks[i].life <= 0) sparks.splice(i, 1);
+      }
+
+      for (let i = popups.length - 1; i >= 0; i--) {
+        popups[i].y -= 0.4;
+        popups[i].life--;
+        if (popups[i].life <= 0) popups.splice(i, 1);
+      }
+    }
+
+    function drawHeroSprite(c: CanvasRenderingContext2D, pal: LcdColors) {
+      const px = Math.round(player.x);
+      const py = Math.round(player.y);
+      const step = !player.onGround ? 2 : Math.floor(player.walkTick / 6) % 2;
+
+      // Pixel shadow on floor
+      if (player.onGround) {
+        c.fillStyle = pal.groundDark;
+        c.fillRect(px + 2, py + 15, 8, 1);
+      }
+
+      // Helmet / head (8x7)
+      c.fillStyle = pal.heroMain;
+      c.fillRect(px + 2, py + 1, 8, 6);
+      c.fillRect(px + 3, py, 6, 1);
+      // Visor
+      c.fillStyle = pal.heroVisor;
+      c.fillRect(player.facing > 0 ? px + 5 : px + 3, py + 3, 4, 2);
+      // Kotlin scarf/cape pixel accent
+      c.fillStyle = pal.heroAccent;
+      c.fillRect(player.facing > 0 ? px : px + 10, py + 7, 2, 3);
+      // Torso armor
+      c.fillStyle = pal.heroAccent;
+      c.fillRect(px + 2, py + 7, 8, 5);
+      c.fillStyle = pal.heroVisor;
+      c.fillRect(px + 5, py + 8, 2, 2);
+      // Legs (2-frame crisp pixel stride)
+      c.fillStyle = pal.heroMain;
+      if (step === 0) {
+        c.fillRect(px + 2, py + 12, 3, 4);
+        c.fillRect(px + 7, py + 12, 3, 4);
+      } else if (step === 1) {
+        c.fillRect(px + 1, py + 12, 3, 3);
+        c.fillRect(px + 8, py + 12, 3, 4);
+      } else {
+        // Jump pose
+        c.fillRect(px + 1, py + 11, 3, 3);
+        c.fillRect(px + 8, py + 12, 3, 3);
+      }
+    }
+
+    function drawFrame() {
+      if (!ctx) return;
+      const activePalKey = document.documentElement.dataset.palette || 'gbc';
+      const pal = LCD_PALETTES[activePalKey] || LCD_PALETTES.gbc;
+
+      if (mode === 'boot') {
+        ctx.fillStyle = pal.sky;
+        ctx.fillRect(0, 0, W, H);
+        // Descending classic pixel logo
+        const by = Math.round(bootY);
+        drawPixelText(ctx, 'GBKT', 48, by, pal.groundTop, 4);
+        drawPixelText(ctx, 'KOTLIN FOR GAME BOY', 36, by + 26, pal.coinMain, 1);
+        if (bootY >= 52) {
+          drawPixelText(ctx, '12 PASSES OK', 56, 102, pal.heroMain, 1);
+          drawPixelText(ctx, 'PRESS A TO PLAY', 48, 118, pal.hudText, 1);
+        }
+        return;
+      }
+
+      // 1. Sky + retro dithered horizon bands
+      ctx.fillStyle = pal.sky;
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = pal.skyBand;
+      ctx.fillRect(0, 72, W, 40);
+      // 2px checkerboard dither transition at y=70..72
+      for (let x = 0; x < W; x += 4) {
+        ctx.fillRect(x, 70, 2, 2);
+      }
+
+      // Parallax pixel clouds
+      const cloudOffset = isPaused() ? 0 : Math.floor(frame / 4) % W;
+      ctx.fillStyle = pal.cloud;
+      for (const base of [18, 92]) {
+        const cx = (base - cloudOffset + W) % W;
+        ctx.fillRect(cx, 28, 22, 6);
+        ctx.fillRect(cx + 4, 24, 14, 4);
+      }
+
+      // Pixel stars / sparkles
+      ctx.fillStyle = pal.coinHi;
+      ctx.fillRect(14, 22, 1, 1);
+      ctx.fillRect(66, 34, 1, 1);
+      ctx.fillRect(142, 26, 2, 2);
+
+      // 2. Tilemap Platforms
+      for (const p of platforms) {
+        ctx.fillStyle = pal.groundDark;
+        ctx.fillRect(p.x, p.y, p.w, p.h);
+        ctx.fillStyle = pal.groundTop;
+        ctx.fillRect(p.x, p.y, p.w, 2);
+        ctx.fillStyle = pal.groundBody;
+        for (let tx = p.x; tx < p.x + p.w; tx += 8) {
+          ctx.fillRect(tx + 1, p.y + 3, 6, 4);
+        }
+      }
+
+      // 3. Tiled Ground
+      ctx.fillStyle = pal.groundDark;
+      ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
+      ctx.fillStyle = pal.groundTop;
+      ctx.fillRect(0, GROUND_Y, W, 3);
+      ctx.fillStyle = pal.groundBody;
+      for (let tx = 0; tx < W; tx += 16) {
+        ctx.fillRect(tx + 1, GROUND_Y + 5, 14, 10);
+        ctx.fillRect(tx + 1, GROUND_Y + 17, 6, 12);
+        ctx.fillRect(tx + 9, GROUND_Y + 17, 6, 12);
+      }
+
+      // 4. Collectible Pixel Kotlin Crystals
+      const bob = isPaused() ? 0 : Math.round(Math.sin(frame / 10) * 2);
+      for (const coin of coins) {
+        if (!coin.alive) continue;
+        const cx = Math.round(coin.x);
+        const cy = Math.round(coin.y + bob);
+        ctx.fillStyle = pal.coinMain;
+        ctx.fillRect(cx + 1, cy, 6, 8);
+        ctx.fillRect(cx, cy + 2, 8, 4);
+        ctx.fillStyle = pal.coinHi;
+        ctx.fillRect(cx + 2, cy + 1, 2, 3);
+      }
+
+      // 5. Player Sprite
+      drawHeroSprite(ctx, pal);
+
+      // 6. Pixel Sparks & +10 Popups
+      ctx.fillStyle = pal.coinHi;
+      for (const s of sparks) {
+        ctx.fillRect(Math.round(s.x), Math.round(s.y), 2, 2);
+      }
+      for (const pop of popups) {
+        drawPixelText(ctx, '+10', pop.x, pop.y, pal.coinMain, 1);
+      }
+
+      // 7. OAM / 8x8 Tile Inspector Overlay Mode (Press B!)
+      if (mode === 'oam') {
+        ctx.strokeStyle = pal.grid;
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < W; gx += 16) {
+          ctx.beginPath();
+          ctx.moveTo(gx + 0.5, 16);
+          ctx.lineTo(gx + 0.5, H);
+          ctx.stroke();
+        }
+        for (let gy = 16; gy < H; gy += 16) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy + 0.5);
+          ctx.lineTo(W, gy + 0.5);
+          ctx.stroke();
+        }
+        // Highlight sprite OAM bounding box
+        ctx.strokeStyle = pal.accent;
+        ctx.strokeRect(Math.round(player.x) + 0.5, Math.round(player.y) + 0.5, 12, 16);
+        drawPixelText(ctx, `X:${String(Math.round(player.x)).padStart(3, '0')} Y:${String(Math.round(player.y)).padStart(3, '0')}`, 6, 134, pal.coinHi, 1);
+      }
+
+      // 8. Top 16px HUD Status Bar
+      ctx.fillStyle = pal.hudBg;
+      ctx.fillRect(0, 0, W, 14);
+      ctx.fillStyle = pal.groundTop;
+      ctx.fillRect(0, 14, W, 1);
+      drawPixelText(ctx, `SCORE:${String(score).padStart(4, '0')}`, 6, 4, pal.hudText, 1);
+      drawPixelText(ctx, mode === 'oam' ? 'OAM:8X16' : 'GBKT 60FPS', 110, 4, pal.coinMain, 1);
+    }
+
+    function loop() {
+      if (!isPaused() || held.left || held.right || sparks.length > 0 || popups.length > 0 || !player.onGround) {
+        updatePhysics();
+      }
+      drawFrame();
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('gbkt:palettechange', drawFrame);
+    window.addEventListener('gbkt:motionchange', drawFrame);
+    drawFrame();
+    requestAnimationFrame(loop);
+  }
+</script>
+
+<style>
+  .hero {
+    padding-block: clamp(2.25rem, 5vw, 4.25rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.25rem);
+    align-items: center;
+  }
+
+  .hero-copy,
+  .hero-stage {
+    min-width: 0;
+  }
+
+  @media (min-width: 980px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+    }
+  }
+
+  .hero-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .badge-subtle {
+    background: var(--bg-raised);
+    color: var(--ink-secondary);
+    border-color: var(--border-frame);
+  }
+
+  .badge-lime {
+    background: var(--accent-lime);
+    color: var(--ink-on-accent);
+  }
+
+  .hero-title {
+    margin: 0 0 1.35rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3.2vw, 2.55rem);
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    color: var(--ink-primary);
+    text-shadow: 4px 4px 0 var(--shadow-color);
+  }
+
+  :root[data-palette='y2k'] .hero-title {
+    text-shadow: 3px 3px 0 var(--accent-yellow);
+  }
+
+  .title-line {
+    display: block;
+  }
+
+  .title-pop-lime {
+    color: var(--accent-lime);
+  }
+
+  :root[data-palette='y2k'] .title-pop-lime {
+    color: var(--accent-purple);
+  }
+
+  .hero-lead {
+    margin: 0 0 1.75rem;
+    max-width: 58ch;
+    font-size: clamp(1.02rem, 1.3vw, 1.18rem);
+    color: var(--ink-secondary);
+  }
+
+  .hero-lead code {
+    padding: 0.1rem 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    background: var(--bg-raised);
+    color: var(--accent-yellow);
+    border: 2px solid var(--border-frame);
+  }
+
+  :root[data-palette='y2k'] .hero-lead code {
+    background: var(--accent-yellow);
+    color: var(--ink-on-accent);
+    border-color: var(--border-hard);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-actions .px-btn {
+    padding: 0.7rem 1.05rem;
+    font-size: 0.82rem;
+  }
+
+  /* CLI Bar */
+  .cli-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    margin-bottom: 1.5rem;
+    max-width: 100%;
+    background: var(--bg-code);
+  }
+
+  .cli-prompt {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex: 1 1 200px;
+    min-width: 0;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--syn-plain);
+  }
+
+  .cli-prompt code {
+    white-space: nowrap;
+  }
+
+  .cli-chevron {
+    color: var(--accent-lime);
+    font-weight: 700;
+    user-select: none;
+  }
+
+  .cli-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-block-size: 36px;
+    padding: 0.3rem 0.7rem;
+    background: var(--accent-cyan);
+    color: var(--ink-on-accent);
+    border: 3px solid var(--border-hard);
+    box-shadow: 3px 3px 0 var(--shadow-color);
+    font-family: var(--font-pixel);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .cli-copy-btn:hover {
+    background: var(--accent-yellow);
+  }
+
+  /* Hardware Spec Strip */
+  .spec-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  @media (min-width: 560px) {
+    .spec-strip {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .spec-chip {
+    padding: 0.65rem 0.85rem;
+    background: var(--bg-surface);
+    border: 2px solid var(--border-frame);
+    box-shadow: 3px 3px 0 var(--shadow-color);
+  }
+
+  :root[data-palette='y2k'] .spec-chip {
+    border-color: var(--border-hard);
+  }
+
+  .spec-chip dt {
+    font-family: var(--font-pixel);
+    font-size: 0.64rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .spec-chip dd {
+    margin: 0.25rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  /* =========================================================================
+     INTERACTIVE PIXEL GAME BOY COLOR HANDHELD
+     ========================================================================= */
+  .hero-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .gbc-shell {
+    width: min(calc(100% - 14px), 420px);
+    max-width: 100%;
+    padding: 0.9rem 1rem 1.25rem;
+    background: linear-gradient(160deg var(--in-oklab), #7f52ff 0%, #5b2ce0 58%, #411ba8 100%);
+    border: 4px solid var(--border-hard);
+    box-shadow:
+      inset 4px 4px 0 rgba(255, 255, 255, 0.25),
+      inset -6px -6px 0 rgba(9, 7, 22, 0.45),
+      10px 10px 0 var(--shadow-color),
+      14px 14px 0 var(--accent-magenta);
+  }
+
+  :root[data-palette='dmg'] .gbc-shell {
+    background: #8bac0f;
+    box-shadow:
+      inset 4px 4px 0 #cadc9f,
+      inset -6px -6px 0 #306230,
+      10px 10px 0 var(--shadow-color);
+  }
+
+  :root[data-palette='y2k'] .gbc-shell {
+    background: #ffe600;
+    box-shadow:
+      inset 4px 4px 0 #fff8b3,
+      inset -6px -6px 0 #c9a700,
+      10px 10px 0 #0e0c18,
+      14px 14px 0 #1539ff;
+  }
+
+  .gbc-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.55rem;
+    padding-bottom: 0.35rem;
+    border-block-end: 3px solid rgba(9, 7, 22, 0.4);
+    font-family: var(--font-pixel);
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  :root[data-palette='dmg'] .gbc-top-bar,
+  :root[data-palette='y2k'] .gbc-top-bar {
+    color: #0e0c18;
+  }
+
+  .gbc-bezel {
+    background: #141126;
+    border: 4px solid var(--border-hard);
+    padding: 0.6rem 0.65rem 0.55rem;
+    box-shadow: inset 0 0 0 2px #2b2452;
+  }
+
+  :root[data-palette='dmg'] .gbc-bezel {
+    background: #306230;
+    box-shadow: inset 0 0 0 2px #0f380f;
+  }
+
+  .bezel-header {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .bezel-lines {
+    flex: 1;
+    height: 6px;
+    background: linear-gradient(
+      to bottom,
+      var(--accent-magenta) 0 2px,
+      transparent 2px 4px,
+      var(--accent-cyan) 4px 6px
+    );
+  }
+
+  .bezel-caption {
+    font-family: var(--font-pixel);
+    font-size: 0.52rem;
+    letter-spacing: 0.05em;
+    color: #d5cff7;
+    white-space: nowrap;
+  }
+
+  .bezel-body {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 0.45rem;
+    align-items: center;
+  }
+
+  .battery-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .battery-led {
+    width: 10px;
+    height: 10px;
+    background: #ff2255;
+    border: 2px solid #090716;
+    box-shadow: 0 0 8px #ff2255;
+  }
+
+  :root[data-palette='dmg'] .battery-led {
+    background: #cadc9f;
+    box-shadow: none;
+  }
+
+  .battery-text {
+    font-family: var(--font-pixel);
+    font-size: 0.42rem;
+    color: #aba2df;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    letter-spacing: 0.08em;
+  }
+
+  .lcd-frame {
+    position: relative;
+    border: 4px solid #05030d;
+    background: #0a071a;
+    aspect-ratio: 160 / 144;
+    overflow: hidden;
+  }
+
+  #gbkt-hero-canvas {
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    cursor: crosshair;
+  }
+
+  .lcd-scanlines {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 2px,
+      rgba(0, 0, 0, 0.14) 2px 3px
+    );
+  }
+
+  .bezel-footer {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+    color: #d5cff7;
+  }
+
+  .gbc-color-letters {
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+  }
+  .cl-c { color: #ff1e8e; }
+  .cl-o1 { color: #7f52ff; }
+  .cl-l { color: #b6ff00; }
+  .cl-o2 { color: #ffe600; }
+  .cl-r { color: #00f0ff; }
+
+  :root[data-palette='dmg'] .gbc-color-letters span {
+    color: #9bbc0f;
+  }
+
+  /* Live DSL Execution Bar */
+  .dsl-telemetry {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block: 0.75rem 0.9rem;
+    padding: 0.4rem 0.55rem;
+    background: var(--bg-void);
+    border: 3px solid var(--border-hard);
+    overflow-x: auto;
+  }
+
+  .telemetry-pill {
+    flex-shrink: 0;
+    padding: 0.12rem 0.4rem;
+    background: var(--accent-lime);
+    color: var(--ink-on-accent);
+    font-family: var(--font-pixel);
+    font-size: 0.58rem;
+    font-weight: 700;
+  }
+
+  .dsl-telemetry code {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent-cyan);
+    white-space: nowrap;
+  }
+
+  /* Controls Row */
+  .gbc-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 0.5rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .dpad-cluster {
+    display: grid;
+    grid-template-columns: repeat(3, 32px);
+    grid-template-rows: repeat(3, 32px);
+  }
+
+  .dpad-btn {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background: #17132b;
+    color: #aba2df;
+    border: 3px solid #05030d;
+    font-size: 0.68rem;
+    cursor: pointer;
+    box-shadow:
+      inset 2px 2px 0 rgba(255, 255, 255, 0.16),
+      2px 2px 0 rgba(0, 0, 0, 0.55);
+  }
+
+  .dpad-btn:hover,
+  .dpad-btn:active {
+    background: var(--accent-cyan);
+    color: var(--ink-on-accent);
+  }
+
+  .dpad-up { grid-column: 2; grid-row: 1; }
+  .dpad-left { grid-column: 1; grid-row: 2; }
+  .dpad-center {
+    grid-column: 2;
+    grid-row: 2;
+    background: #17132b;
+    border: 2px solid #05030d;
+  }
+  .dpad-right { grid-column: 3; grid-row: 2; }
+  .dpad-down { grid-column: 2; grid-row: 3; }
+
+  .ab-cluster {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.95rem;
+    padding-inline-end: 0.25rem;
+  }
+
+  .ab-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .ab-a-wrap {
+    transform: translateY(-12px);
+  }
+
+  .ab-btn {
+    width: 44px;
+    height: 44px;
+    background: var(--accent-magenta);
+    color: #ffffff;
+    border: 4px solid #05030d;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    cursor: pointer;
+    box-shadow:
+      inset 3px 3px 0 rgba(255, 255, 255, 0.3),
+      inset -3px -3px 0 rgba(0, 0, 0, 0.35),
+      4px 4px 0 #05030d;
+  }
+
+  :root[data-palette='dmg'] .ab-btn {
+    background: #0f380f;
+    color: #9bbc0f;
+  }
+
+  .ab-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 #05030d;
+  }
+
+  .ab-hint {
+    font-family: var(--font-pixel);
+    font-size: 0.56rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  :root[data-palette='dmg'] .ab-hint,
+  :root[data-palette='y2k'] .ab-hint {
+    color: #0e0c18;
+  }
+
+  /* Bottom Pills & Speaker */
+  .gbc-bottom-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-inline: 0.35rem;
+  }
+
+  .pill-buttons {
+    display: flex;
+    gap: 0.85rem;
+  }
+
+  .pill-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem;
+    min-block-size: 36px;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .pill-cap {
+    width: 44px;
+    height: 12px;
+    background: #1b1633;
+    border: 3px solid #05030d;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+  }
+
+  .pill-btn[aria-pressed='true'] .pill-cap {
+    background: var(--accent-lime);
+  }
+
+  .pill-label {
+    font-family: var(--font-pixel);
+    font-size: 0.54rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  :root[data-palette='dmg'] .pill-label,
+  :root[data-palette='y2k'] .pill-label {
+    color: #0e0c18;
+  }
+
+  .speaker-grille {
+    display: flex;
+    gap: 4px;
+    transform: rotate(-22deg);
+    padding: 4px;
+  }
+
+  .speaker-grille span {
+    width: 4px;
+    height: 22px;
+    background: rgba(9, 7, 22, 0.6);
+    border-inline-start: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .stage-caption {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-family: var(--font-pixel);
+    font-size: 0.72rem;
+    color: var(--ink-secondary);
+    text-align: center;
+  }
+</style>

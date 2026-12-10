@@ -1,0 +1,106 @@
+---
+interface Props {
+  variant?: 'full' | 'mark' | 'wordmark' | 'dmg';
+  height?: number;
+  class?: string;
+  decorative?: boolean;
+}
+
+const { variant = 'full', height = 40, class: className = '', decorative = false } = Astro.props;
+
+const dims = {
+  full: { vb: '0 0 112 28', ratio: 112 / 28 },
+  mark: { vb: '0 0 24 24', ratio: 1 },
+  dmg: { vb: '0 0 24 24', ratio: 1 },
+  wordmark: { vb: '0 0 76 24', ratio: 76 / 24 },
+}[variant];
+
+const width = Math.round(height * dims.ratio);
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={dims.vb}
+  width={width}
+  height={height}
+  shape-rendering="crispEdges"
+  class:list={['gbkt-logo', `gbkt-logo--${variant}`, className]}
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : 'gbkt — Game Boy Kotlin'}
+  aria-hidden={decorative ? 'true' : undefined}
+>
+  {variant === 'dmg' ? (
+    <g>
+      <path fill="#0f380f" d="M3 1h16v1h1v1h1v1h1v18h-1v1H3v-1H2V2h1V1z" />
+      <path fill="#306230" d="M3 2h15v1h1v1h2v17H3V2z" />
+      <path fill="#8bac0f" d="M3 2h15v1H4v17H3V2z" />
+      <path fill="#0f380f" d="M5 4h2v1H5V4zm11 0h2v1h-2V4zM5 6h2v1H5V6zm11 0h3v1h-3V6z" />
+      <rect x="8" y="4" width="7" height="3" fill="#0f380f" />
+      <rect x="9" y="5" width="5" height="1" fill="#9bbc0f" />
+      <rect x="4" y="8" width="16" height="10" fill="#0f380f" />
+      <path fill="#9bbc0f" d="M8 9h4v1H8V9zm0 1h3v1H8v-1zm0 1h2v1H8v-1zm0 1h1v1H8v-1z" />
+      <path fill="#8bac0f" d="M12 9h4v1h-4V9zm-1 1h4v1h-4v-1zm-1 1h4v1h-4v-1zm-1 1h4v1H9v-1zm-1 1h4v1H8v-1zm0 1h3v1H8v-1zm0 1h2v1H8v-1zm0 1h1v1H8v-1z" />
+      <path fill="#9bbc0f" d="M12 13h1v1h-1v-1zm-1 1h3v1h-3v-1zm-1 1h5v1h-5v-1zm-1 1h7v1H9v-1z" />
+      <rect x="10" y="19" width="4" height="1" fill="#9bbc0f" />
+      <rect x="11" y="20" width="2" height="1" fill="#9bbc0f" />
+    </g>
+  ) : null}
+
+  {(variant === 'full' || variant === 'mark') && (
+    <g transform={variant === 'full' ? 'translate(2, 2)' : undefined}>
+      <path fill="var(--logo-outline, #090716)" d="M3 1h16v1h1v1h1v1h1v18h-1v1H3v-1H2V2h1V1z" />
+      <path fill="var(--logo-shell, #7f52ff)" d="M3 2h15v1h1v1h2v17H3V2z" />
+      <path fill="var(--logo-shell-hi, #b79cff)" d="M3 2h15v1H4v17H3V2z" />
+      <path fill="var(--logo-shell-lo, #4523a8)" d="M20 4h1v17H4v-1h16V4z" />
+      <path fill="var(--logo-groove, #341887)" d="M5 4h2v1H5V4zm11 0h2v1h-2V4zM5 6h2v1H5V6zm11 0h3v1h-3V6z" />
+      <rect x="8" y="4" width="7" height="3" fill="var(--logo-recess, #181038)" />
+      <rect x="9" y="5" width="5" height="1" fill="var(--accent-lime, #b6ff00)" />
+      <rect x="4" y="8" width="16" height="10" fill="var(--logo-outline, #090716)" />
+      <rect x="5" y="9" width="14" height="8" fill="var(--logo-screen, #110c26)" />
+      <rect x="6" y="10" width="1" height="1" fill="var(--accent-magenta, #ff1e8e)" />
+      <path fill="var(--accent-cyan, #00f0ff)" d="M8 9h4v1H8V9zm0 1h3v1H8v-1zm0 1h2v1H8v-1zm0 1h1v1H8v-1z" />
+      <path fill="var(--accent-orange, #ff8c00)" d="M12 9h3v1h-3V9zm-1 1h3v1h-3v-1zm-1 1h3v1h-3v-1zm-1 1h2v1H9v-1z" />
+      <path fill="var(--accent-yellow, #ffe600)" d="M15 9h1v1h-1V9zm-1 1h1v1h-1v-1z" />
+      <path fill="var(--accent-magenta, #ff1e8e)" d="M13 11h1v1h-1v-1zm-2 1h2v1h-2v-1zm-3 1h4v1H8v-1zm0 1h3v1H8v-1zm0 1h2v1H8v-1zm0 1h1v1H8v-1z" />
+      <path fill="var(--accent-lime, #b6ff00)" d="M12 13h1v1h-1v-1zm-1 1h3v1h-3v-1zm-1 1h5v1h-5v-1zm-1 1h7v1H9v-1z" />
+      <rect x="10" y="19" width="4" height="1" fill="var(--accent-yellow, #ffe600)" />
+      <rect x="11" y="20" width="2" height="1" fill="var(--accent-yellow, #ffe600)" />
+    </g>
+  )}
+
+  {(variant === 'full' || variant === 'wordmark') && (
+    <g transform={variant === 'full' ? 'translate(30, 4)' : 'translate(2, 2)'}>
+      <!-- Arcade shadow (+2, +2) -->
+      <g transform="translate(2, 2)" fill="var(--accent-magenta, #ff1e8e)">
+        <path d="M4 6h10v2H4V6zm-2 2h4v6H2V8zm10 0h4v10h-4V8zm-8 6h8v2H4v-2zm-2 4h12v2H2v-2z" />
+        <path d="M20 2h4v14h-4V2zm4 4h8v2h-8V6zm8 2h4v6h-4V8zm-8 6h8v2h-8v-2z" />
+        <path d="M40 2h4v14h-4V2zm10 4h4v2h-4V6zm-2 2h4v2h-4V8zm-4 2h4v2h-4v-2zm4 2h4v2h-4v-2zm2 2h4v2h-4v-2z" />
+        <path d="M60 2h4v12h-4V2zm-2 4h10v2H58V6zm6 8h6v2h-6v-2z" />
+      </g>
+      <!-- Hard dark pixel outline (+1, +1) -->
+      <g transform="translate(1, 1)" fill="var(--logo-outline, #090716)">
+        <path d="M4 6h10v2H4V6zm-2 2h4v6H2V8zm10 0h4v10h-4V8zm-8 6h8v2H4v-2zm-2 4h12v2H2v-2z" />
+        <path d="M20 2h4v14h-4V2zm4 4h8v2h-8V6zm8 2h4v6h-4V8zm-8 6h8v2h-8v-2z" />
+        <path d="M40 2h4v14h-4V2zm10 4h4v2h-4V6zm-2 2h4v2h-4V8zm-4 2h4v2h-4v-2zm4 2h4v2h-4v-2zm2 2h4v2h-4v-2z" />
+        <path d="M60 2h4v12h-4V2zm-2 4h10v2H58V6zm6 8h6v2h-6v-2z" />
+      </g>
+      <!-- Foreground vibrant pixel glyphs -->
+      <path fill="var(--accent-lime, #b6ff00)" d="M4 6h10v2H4V6zm-2 2h4v6H2V8zm10 0h4v10h-4V8zm-8 6h8v2H4v-2zm-2 4h12v2H2v-2z" />
+      <path fill="var(--accent-lime-hi, #e8ff99)" d="M4 6h10v1H4V6zM2 8h2v2H2V8z" />
+      <path fill="var(--accent-lime, #b6ff00)" d="M20 2h4v14h-4V2zm4 4h8v2h-8V6zm8 2h4v6h-4V8zm-8 6h8v2h-8v-2z" />
+      <path fill="var(--accent-lime-hi, #e8ff99)" d="M20 2h4v1h-4V2zm4 4h8v1h-8V6z" />
+      <path fill="var(--accent-cyan, #00f0ff)" d="M40 2h4v14h-4V2zm10 4h4v2h-4V6zm-2 2h4v2h-4V8zm-4 2h4v2h-4v-2zm4 2h4v2h-4v-2zm2 2h4v2h-4v-2z" />
+      <path fill="var(--accent-cyan-hi, #b8fbff)" d="M40 2h4v1h-4V2zm10 4h4v1h-4V6z" />
+      <path fill="var(--accent-yellow, #ffe600)" d="M60 2h4v12h-4V2zm-2 4h10v2H58V6zm6 8h6v2h-6v-2z" />
+      <path fill="var(--accent-yellow-hi, #fff8b3)" d="M60 2h4v1h-4V2zm-2 4h10v1H58V6z" />
+    </g>
+  )}
+</svg>
+
+<style>
+  .gbkt-logo {
+    display: inline-block;
+    image-rendering: pixelated;
+    vertical-align: middle;
+  }
+</style>

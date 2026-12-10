@@ -1,0 +1,266 @@
+---
+import GbktLogo from './GbktLogo.astro';
+import PixelIcon from './PixelIcon.astro';
+import { PIXEL_ICONS, type PixelIconName } from '../data/pixelIcons';
+
+const iconNames = Object.keys(PIXEL_ICONS) as PixelIconName[];
+
+const swatches = [
+  { name: 'DMG NEON LIME', hex: '#B6FF00', role: 'Primary Action / gb Glyph', darkText: true },
+  { name: 'ATOMIC PURPLE', hex: '#7F52FF', role: 'Cartridge Shell / Kotlin Frame', darkText: false },
+  { name: 'HYPER CYAN', hex: '#00F0FF', role: 'Link Cable / kt Highlight', darkText: true },
+  { name: 'ARCADE MAGENTA', hex: '#FF1E8E', role: 'A/B Buttons / 3D Drop Shadow', darkText: false },
+  { name: 'SOLAR YELLOW', hex: '#FFE600', role: 'Coins / Active Focus / Badges', darkText: true },
+  { name: 'MIDNIGHT VOID', hex: '#0D0A21', role: 'CRT / Cartridge Canvas', darkText: false },
+];
+---
+
+<section id="brand-kit" class="section">
+  <div class="container">
+    <span class="section-eyebrow">
+      <PixelIcon name="palette" size={16} />
+      BRAND IDENTITY &amp; PIXEL ASSETS
+    </span>
+    <h2 class="section-title">PIXEL-PERFECT IDENTITY KIT</h2>
+    <p class="section-lead">
+      Every logo lockup and 16×16 icon is hand-plotted on an exact integer pixel grid with
+      <code>shape-rendering="crispEdges"</code> — exported as standalone SVGs under
+      <code>/brand/</code> and <code>/icons/</code> so you can reuse them in READMEs, slides, and IDE plugins.
+    </p>
+
+    <!-- Logo Lockups Grid -->
+    <div class="logo-showcase">
+      <div class="logo-tile pixel-card logo-tile--wide">
+        <div class="logo-stage">
+          <GbktLogo variant="full" height={64} />
+        </div>
+        <div class="logo-meta">
+          <div>
+            <h3>Primary Lockup</h3>
+            <p>Cartridge-K mark + 3D extruded pixel wordmark</p>
+          </div>
+          <a href="/brand/gbkt-logo.svg" target="_blank" class="asset-link">gbkt-logo.svg</a>
+        </div>
+      </div>
+
+      <div class="logo-tile pixel-card">
+        <div class="logo-stage">
+          <GbktLogo variant="mark" height={72} />
+        </div>
+        <div class="logo-meta">
+          <div>
+            <h3>Cartridge-K Mark</h3>
+            <p>24×24 favicon &amp; app icon</p>
+          </div>
+          <a href="/brand/gbkt-mark.svg" target="_blank" class="asset-link">gbkt-mark.svg</a>
+        </div>
+      </div>
+
+      <div class="logo-tile pixel-card">
+        <div class="logo-stage logo-stage--dmg">
+          <GbktLogo variant="dmg" height={72} />
+        </div>
+        <div class="logo-meta">
+          <div>
+            <h3>DMG-01 Olive</h3>
+            <p>Authentic 4-shade monochrome</p>
+          </div>
+          <a href="/brand/gbkt-mark-dmg.svg" target="_blank" class="asset-link">gbkt-mark-dmg.svg</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand Color Swatches -->
+    <h3 class="sub-heading">CORE 90s / 00s PALETTE</h3>
+    <ul class="swatch-grid">
+      {swatches.map((s) => (
+        <li
+          class="swatch-card"
+          style={`background: ${s.hex}; color: ${s.darkText ? '#090716' : '#f8f7ff'};`}
+        >
+          <span class="swatch-hex">{s.hex}</span>
+          <strong>{s.name}</strong>
+          <span class="swatch-role">{s.role}</span>
+        </li>
+      ))}
+    </ul>
+
+    <!-- 18-Icon 16x16 Pixel SVG Sheet -->
+    <h3 class="sub-heading">16×16 PIXEL SVG ICON SHEET ({iconNames.length} ICONS)</h3>
+    <ul class="icon-sheet">
+      {iconNames.map((name) => (
+        <li class="icon-cell pixel-card">
+          <a href={`/icons/${name}.svg`} target="_blank" class="icon-cell-link" aria-label={`Open ${name}.svg pixel icon`}>
+            <PixelIcon name={name} size={32} />
+            <span class="icon-name">{name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .logo-showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  @media (min-width: 820px) {
+    .logo-showcase {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+
+  .logo-tile {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .logo-stage {
+    display: grid;
+    place-items: center;
+    min-block-size: 148px;
+    padding: 1.5rem;
+    background-color: var(--bg-code);
+    background-image:
+      linear-gradient(45deg, rgba(127, 82, 255, 0.08) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(127, 82, 255, 0.08) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(127, 82, 255, 0.08) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(127, 82, 255, 0.08) 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    border-block-end: 3px solid var(--border-hard);
+  }
+
+  .logo-stage--dmg {
+    background-color: #9bbc0f;
+    background-image: none;
+  }
+
+  .logo-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .logo-meta h3 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .logo-meta p {
+    margin: 0.2rem 0 0;
+    font-size: 0.86rem;
+    color: var(--ink-secondary);
+  }
+
+  .asset-link {
+    flex-shrink: 0;
+    padding: 0.3rem 0.55rem;
+    background: var(--accent-yellow);
+    color: var(--ink-on-accent);
+    border: 2px solid var(--border-hard);
+    box-shadow: 2px 2px 0 var(--shadow-color);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .asset-link:hover {
+    background: var(--accent-lime);
+  }
+
+  .sub-heading {
+    margin: 0 0 1rem;
+    font-family: var(--font-pixel);
+    font-size: 0.92rem;
+    letter-spacing: 0.06em;
+    color: var(--accent-cyan);
+  }
+
+  :root[data-palette='y2k'] .sub-heading {
+    color: var(--ink-primary);
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 0.85rem;
+    list-style: none;
+    margin: 0 0 2.5rem;
+    padding: 0;
+  }
+
+  .swatch-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.9rem;
+    border: 4px solid var(--border-hard);
+    box-shadow: 5px 5px 0 var(--shadow-color);
+  }
+
+  .swatch-hex {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    opacity: 0.9;
+  }
+
+  .swatch-card strong {
+    font-family: var(--font-pixel);
+    font-size: 0.8rem;
+  }
+
+  .swatch-role {
+    font-size: 0.76rem;
+    opacity: 0.9;
+  }
+
+  .icon-sheet {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .icon-cell {
+    overflow: hidden;
+    transition: transform 80ms steps(2);
+  }
+
+  .icon-cell:hover {
+    transform: translate(-2px, -2px);
+    border-color: var(--accent-lime);
+  }
+
+  .icon-cell-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.9rem 0.5rem;
+    text-decoration: none;
+    color: var(--ink-primary);
+  }
+
+  .icon-name {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-secondary);
+  }
+</style>

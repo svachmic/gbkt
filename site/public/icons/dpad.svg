@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="D-Pad">
+  <path fill="#f8f7ff" d="M5 1h6v4h4v6h-4v4H5v-4H1V5h4V1zm1 1v4H2v4h4v4h4v-4h4V6h-4V2H6z"/>
+  <path fill="#b6ff00" d="M7 3h2v1H7V3zm0 9h2v1H7v-1zM3 7h1v2H3V7zm9 0h1v2h-1V7z"/>
+  <path fill="#00f0ff" d="M7 7h2v2H7V7z"/>
+</svg>

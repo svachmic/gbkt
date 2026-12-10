@@ -1,0 +1,195 @@
+---
+import PixelIcon from './PixelIcon.astro';
+import type { PixelIconName } from '../data/pixelIcons';
+
+interface Stage {
+  step: string;
+  module: string;
+  title: string;
+  detail: string;
+  icon: PixelIconName;
+  accent: 'lime' | 'cyan' | 'magenta' | 'yellow' | 'orange' | 'purple';
+}
+
+const stages: Stage[] = [
+  {
+    step: '01',
+    module: 'gbkt-lang',
+    title: 'Kotlin DSL Recording',
+    detail: 'game { } builders capture scenes, actors, physics, audio & palettes with full IDE autocomplete.',
+    icon: 'kotlin',
+    accent: 'lime',
+  },
+  {
+    step: '02',
+    module: 'gbkt-ir',
+    title: 'Non-Sealed Typed IR',
+    detail: 'Pure leaf IR tree (Expr, ScriptOp, SystemIR) extensible by genre packs via visitor dispatch.',
+    icon: 'cpu',
+    accent: 'cyan',
+  },
+  {
+    step: '03',
+    module: 'gbkt-analysis',
+    title: '12 Static Analysis Passes',
+    detail: 'Validates VRAM, 40-sprite OAM budgets, RAM bounds, bank reachability & dead paths at compile time.',
+    icon: 'shield',
+    accent: 'magenta',
+  },
+  {
+    step: '04',
+    module: 'gbkt-analysis',
+    title: 'Hardware Auto-Allocation',
+    detail: 'Assigns ROM banks, tileset slots, OAM IDs & GBC palette indices directly onto the IR.',
+    icon: 'bank',
+    accent: 'yellow',
+  },
+  {
+    step: '05',
+    module: 'gbkt-backend-gbdk',
+    title: 'Typed C AST + Optimizer',
+    detail: '13 visitors emit readable GBDK-2020 C with source maps, constant folding & deduplication.',
+    icon: 'terminal',
+    accent: 'orange',
+  },
+  {
+    step: '06',
+    module: 'gbkt-gradle-plugin',
+    title: 'Real .GB / .GBC ROM',
+    detail: 'Invokes GBDK lcc to link a bootable cartridge image ready for mGBA, Analogue Pocket, or real silicon.',
+    icon: 'cartridge',
+    accent: 'purple',
+  },
+];
+---
+
+<section id="pipeline" class="section pipeline-section">
+  <div class="container">
+    <span class="section-eyebrow">
+      <PixelIcon name="cpu" size={16} />
+      COMPILER ARCHITECTURE
+    </span>
+    <h2 class="section-title">THE 6-STAGE CARTRIDGE FORGE</h2>
+    <p class="section-lead">
+      Not a brittle string template generator. <strong>gbkt</strong> is a real multi-stage compiler built
+      to respect the exact hardware limits of the Sharp LR35902 CPU — catching overflows before you even boot an emulator.
+    </p>
+
+    <ol class="pipeline-grid">
+      {stages.map((s) => (
+        <li class:list={['stage-card', 'pixel-card', `stage--${s.accent}`]}>
+          <div class="stage-top">
+            <span class="stage-num">STAGE {s.step}</span>
+            <span class="stage-module">{s.module}</span>
+          </div>
+          <div class="stage-head">
+            <div class="stage-icon-box" aria-hidden="true">
+              <PixelIcon name={s.icon} size={28} />
+            </div>
+            <h3>{s.title}</h3>
+          </div>
+          <p>{s.detail}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .pipeline-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 680px) {
+    .pipeline-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1060px) {
+    .pipeline-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .stage-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.4rem;
+    border-block-start-width: 5px;
+  }
+
+  .stage--lime { border-block-start-color: var(--accent-lime); }
+  .stage--cyan { border-block-start-color: var(--accent-cyan); }
+  .stage--magenta { border-block-start-color: var(--accent-magenta); }
+  .stage--yellow { border-block-start-color: var(--accent-yellow); }
+  .stage--orange { border-block-start-color: var(--accent-orange); }
+  .stage--purple { border-block-start-color: var(--accent-purple); }
+
+  .stage-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .stage-num {
+    padding: 0.18rem 0.45rem;
+    background: var(--bg-void);
+    color: var(--ink-secondary);
+    border: 1px solid var(--border-frame);
+    font-family: var(--font-pixel);
+    font-size: 0.66rem;
+    font-weight: 700;
+  }
+
+  .stage-module {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--accent-cyan);
+  }
+
+  :root[data-palette='y2k'] .stage-module {
+    color: var(--accent-purple);
+  }
+
+  .stage-head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .stage-icon-box {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    background: var(--bg-raised);
+    border: 2px solid var(--border-frame);
+    box-shadow: 3px 3px 0 var(--shadow-color);
+  }
+
+  .stage-card h3 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink-primary);
+  }
+
+  .stage-card p {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+  }
+</style>

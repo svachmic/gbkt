@@ -1,0 +1,202 @@
+---
+import PixelIcon from './PixelIcon.astro';
+import type { PixelIconName } from '../data/pixelIcons';
+
+interface Feature {
+  title: string;
+  tag: string;
+  description: string;
+  icon: PixelIconName;
+  highlights: string[];
+}
+
+const features: Feature[] = [
+  {
+    title: 'Type-Safe Retro DSL',
+    tag: 'NO MAGIC STRINGS',
+    description:
+      'Hardware-accurate u8Var, i8Var, u16Var & i16FixedVar fixed-point delegates, ROM constArray/dataTable tables, property-inferred actors, and typed SceneRefs.',
+    icon: 'kotlin',
+    highlights: ['u8 / i16FixedVar', 'constArray & dataTable', 'Typed SceneRef'],
+  },
+  {
+    title: 'DMG + GBC Dual-VRAM',
+    tag: 'VBK0 · VBK1 · CGB',
+    description:
+      'Target classic 4-shade DMG olive silicon or unlock GBC-only per-scene palettes, dynamic actor recoloring, VBK1 font banks, metasprites, and 64×64 streamed maps.',
+    icon: 'palette',
+    highlights: ['Per-scene palettes', 'VramBank.VBK1 fonts', '64×64 map streaming'],
+  },
+  {
+    title: 'Auto Bank & VRAM Solver',
+    tag: '12 PASSES · 9 DOCTOR CHECKS',
+    description:
+      'Multi-bank MBC1/MBC5 layouts, tileset placement, and 40-sprite OAM coexistence are validated at compile time — stop chasing silent bank corruption.',
+    icon: 'bank',
+    highlights: ['Auto MBC1 / MBC5', 'OAM guardrails', 'Unplayed SFX pruning'],
+  },
+  {
+    title: '128 Hz Tick-Sequenced APU',
+    tag: 'REGISTER-EXACT SFX',
+    description:
+      'Trigger instant SoundPreset bleeps or author multi-channel 128 Hz hardware-timer sequences (pulse1, pulse2, noise) and raw register blocks verified trace-for-trace.',
+    icon: 'sound',
+    highlights: ['128 Hz sequence { }', 'registers { } hatch', 'SoundPreset API'],
+  },
+  {
+    title: 'RPG, Platformer & Genres',
+    tag: 'BATTLES · DIALOG · I18N',
+    description:
+      'Pluggable genre modules bring variable-height platformer physics, turn-based RPG battles, opposing status effects, monster AI, HUD frameInset bars, menus, and localization.',
+    icon: 'star',
+    highlights: ['RPG battles & AI', 'Platformer jumpHold', 'Menus, HUD & i18n'],
+  },
+  {
+    title: '4-Tier Testing & MCP Agent',
+    tag: 'ORACLE · GOLDENS · MCP',
+    description:
+      'Verify games with JVM simulation, a frame-by-frame Differential Oracle reading real ROM RAM via .noi symbols, headless Coffee-GB JUnit 5 goldens, and MCP audio/frame tools.',
+    icon: 'emulator',
+    highlights: ['Differential Oracle', 'GbktTestExtension', 'gbkt-mcp-server'],
+  },
+];
+---
+
+<section id="specs" class="section">
+  <div class="container">
+    <span class="section-eyebrow">
+      <PixelIcon name="bolt" size={16} />
+      CARTRIDGE POWER-UPS
+    </span>
+    <h2 class="section-title">RETRO CONSTRAINTS. 2026 DX.</h2>
+    <p class="section-lead">
+      Every ergonomic win of modern Kotlin tooling — paired with bare-metal respect for 8 KB of WRAM,
+      40 hardware sprites, and rock-solid 60 FPS VBlank timing.
+    </p>
+
+    <div class="features-grid">
+      {features.map((feat) => (
+        <article class="feature-card pixel-card">
+          <div class="feature-header">
+            <div class="feature-icon" aria-hidden="true">
+              <PixelIcon name={feat.icon} size={32} />
+            </div>
+            <span class="px-badge feature-tag">{feat.tag}</span>
+          </div>
+
+          <h3>{feat.title}</h3>
+          <p>{feat.description}</p>
+
+          <ul class="feature-pills">
+            {feat.highlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .features-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.35rem;
+  }
+
+  @media (min-width: 680px) {
+    .features-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1060px) {
+    .features-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .feature-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.5rem;
+    transition: transform 90ms steps(2), box-shadow 90ms steps(2), border-color 120ms ease;
+  }
+
+  .feature-card:hover {
+    transform: translate(-2px, -2px);
+    border-color: var(--accent-lime);
+    box-shadow: 7px 7px 0 var(--shadow-color);
+  }
+
+  .feature-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .feature-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    background: var(--bg-void);
+    border: 2px solid var(--border-frame);
+    box-shadow: 3px 3px 0 var(--shadow-color);
+  }
+
+  .feature-tag {
+    background: var(--bg-raised);
+    color: var(--accent-cyan);
+    border-color: var(--border-frame);
+    box-shadow: none;
+  }
+
+  :root[data-palette='y2k'] .feature-tag {
+    color: var(--accent-purple);
+  }
+
+  .feature-card h3 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink-primary);
+  }
+
+  .feature-card p {
+    margin: 0;
+    flex: 1;
+    font-size: 0.97rem;
+    line-height: 1.62;
+    color: var(--ink-secondary);
+  }
+
+  .feature-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    margin: 0.35rem 0 0;
+    padding: 0;
+  }
+
+  .feature-pills li {
+    padding: 0.22rem 0.55rem;
+    background: var(--bg-raised);
+    color: var(--ink-secondary);
+    border: 1px solid var(--border-frame);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  :root[data-palette='y2k'] .feature-pills li {
+    background: var(--bg-page);
+    border-color: var(--border-hard);
+  }
+</style>

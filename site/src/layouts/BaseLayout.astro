@@ -1,0 +1,56 @@
+---
+import '@fontsource/press-start-2p/400.css';
+import '@fontsource/silkscreen/400.css';
+import '@fontsource/silkscreen/700.css';
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'gbkt — Game Boy & GBC Development in Modern Kotlin',
+  description = 'Write real Game Boy and Game Boy Color games in type-safe Kotlin. Compiles via typed IR and 12 static analysis passes to GBDK C and real .gb/.gbc ROMs.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-palette="gbc">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0d0a21" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <script is:inline>
+      // Restore saved hardware palette & motion preference before first paint
+      (() => {
+        try {
+          const savedPalette = localStorage.getItem('gbkt-palette');
+          if (savedPalette === 'gbc' || savedPalette === 'dmg' || savedPalette === 'y2k') {
+            document.documentElement.dataset.palette = savedPalette;
+          }
+          const savedMotion = localStorage.getItem('gbkt-motion');
+          if (savedMotion === 'paused') {
+            document.documentElement.dataset.motion = 'paused';
+          }
+        } catch (_) {
+          // Ignore storage restrictions
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <slot />
+    <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
