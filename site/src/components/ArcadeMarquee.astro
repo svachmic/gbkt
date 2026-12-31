@@ -1,0 +1,102 @@
+---
+const items = [
+  'INSERT CARTRIDGE',
+  'KOTLIN DSL -> TYPED IR -> GBDK C -> .GB / .GBC ROM',
+  '12 STATIC ANALYSIS PASSES',
+  '128 HZ TICK-SEQUENCED CHIPTUNE SFX',
+  'PER-SCENE GBC PALETTES & VBK1 FONTS',
+  'DIFFERENTIAL ROM ORACLE & VISUAL GOLDENS',
+  'RPG BATTLES · PLATFORMER PHYSICS · I18N',
+  'MPL-2.0: YOUR GAMES ARE YOURS',
+];
+---
+
+<div class="arcade-marquee" aria-label="gbkt highlights">
+  <div class="marquee-track">
+    <div class="marquee-group">
+      {items.map((item) => (
+        <span class="marquee-item">
+          <span class="marquee-dot" aria-hidden="true">■</span>
+          {item}
+        </span>
+      ))}
+    </div>
+    <div class="marquee-group" aria-hidden="true">
+      {items.map((item) => (
+        <span class="marquee-item">
+          <span class="marquee-dot">■</span>
+          {item}
+        </span>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .arcade-marquee {
+    overflow: hidden;
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+    border-block-end: 2px solid var(--border-frame);
+    padding-block: 0.45rem;
+  }
+
+  :root[data-palette='y2k'] .arcade-marquee {
+    background: var(--bg-void);
+    color: #f5f4fc;
+    border-block-end-color: var(--border-hard);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee-track {
+      animation: marquee-scroll 42s linear infinite;
+      will-change: transform;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arcade-marquee {
+      overflow-x: auto;
+    }
+    .marquee-group[aria-hidden='true'] {
+      display: none;
+    }
+  }
+
+  .marquee-group {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding-inline-end: 2rem;
+    white-space: nowrap;
+  }
+
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-pixel);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .marquee-dot {
+    color: var(--accent-lime);
+    font-size: 0.62rem;
+  }
+
+  @keyframes marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

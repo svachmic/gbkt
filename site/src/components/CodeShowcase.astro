@@ -1,0 +1,649 @@
+---
+import PixelIcon from './PixelIcon.astro';
+import type { PixelIconName } from '../data/pixelIcons';
+
+interface CodeTab {
+  id: string;
+  label: string;
+  icon: PixelIconName;
+  badge: string;
+  summary: string;
+  kotlinHtml: string;
+  kotlinRaw: string;
+  cHtml: string;
+}
+
+const tabs: CodeTab[] = [
+  {
+    id: 'sprites-input',
+    label: 'Sprites & Input',
+    icon: 'dpad',
+    badge: 'ZERO BITMASKS',
+    summary:
+      'Delegated actors, hardware-sized variables, and edge-detected input — without hand-managing OAM slots or joypad prev-frame bitmasks.',
+    kotlinRaw: `val myGame = game("MyGame") {
+    var score by u16Var(0)
+
+    val player by actor {
+        position(80, 72)
+        sprite(res("sprites/player.png")) { size(8, 16) }
+    }
+
+    val gameplay by scene {
+        enter { clear(); showSprites() }
+
+        frame {
+            runIf(dpad.right.held) { player.x += 2 }
+            runIf(dpad.left.held)  { player.x -= 2 }
+            runIf(buttons.a.pressed) { score += 10 }
+        }
+    }
+
+    start = gameplay
+}`,
+    kotlinHtml: `<span class="tok-kw">val</span> myGame = <span class="tok-fn">game</span>(<span class="tok-str">"MyGame"</span>) {
+  <span class="tok-kw">var</span> score <span class="tok-kw">by</span> <span class="tok-fn">u16Var</span>(<span class="tok-num">0</span>)
+
+  <span class="tok-kw">val</span> player <span class="tok-kw">by</span> <span class="tok-fn">actor</span> {
+    <span class="tok-fn">position</span>(<span class="tok-num">80</span>, <span class="tok-num">72</span>)
+    <span class="tok-fn">sprite</span>(<span class="tok-fn">res</span>(<span class="tok-str">"sprites/player.png"</span>)) { <span class="tok-fn">size</span>(<span class="tok-num">8</span>, <span class="tok-num">16</span>) }
+  }
+
+  <span class="tok-kw">val</span> gameplay <span class="tok-kw">by</span> <span class="tok-fn">scene</span> {
+    <span class="tok-fn">enter</span> { <span class="tok-fn">clear</span>(); <span class="tok-fn">showSprites</span>() }
+
+    <span class="tok-fn">frame</span> {
+      <span class="tok-fn">runIf</span>(dpad.right.held)   { player.x += <span class="tok-num">2</span> }
+      <span class="tok-fn">runIf</span>(dpad.left.held)    { player.x -= <span class="tok-num">2</span> }
+      <span class="tok-fn">runIf</span>(buttons.a.pressed) { score += <span class="tok-num">10</span> }
+    }
+  }
+
+  start = gameplay
+}`,
+    cHtml: `<span class="tok-com">// What you DON'T have to hand-write in GBDK C:</span>
+<span class="tok-type">uint16_t</span> score = <span class="tok-num">0</span>;
+<span class="tok-type">uint8_t</span> player_x = <span class="tok-num">80</span>, player_y = <span class="tok-num">72</span>;
+<span class="tok-type">uint8_t</span> joy_curr = <span class="tok-num">0</span>, joy_prev = <span class="tok-num">0</span>;
+
+<span class="tok-fn">SPRITES_8x16</span>;
+<span class="tok-fn">set_sprite_data</span>(<span class="tok-num">0</span>, <span class="tok-num">2</span>, player_tiles);
+<span class="tok-fn">set_sprite_tile</span>(<span class="tok-num">0</span>, <span class="tok-num">0</span>);
+<span class="tok-fn">SHOW_SPRITES</span>;
+
+<span class="tok-kw">while</span> (<span class="tok-num">1</span>) {
+  joy_prev = joy_curr;
+  joy_curr = <span class="tok-fn">joypad</span>();
+  <span class="tok-kw">if</span> (joy_curr &amp; J_RIGHT) player_x += <span class="tok-num">2</span>;
+  <span class="tok-kw">if</span> (joy_curr &amp; J_LEFT)  player_x -= <span class="tok-num">2</span>;
+  <span class="tok-kw">if</span> ((joy_curr &amp; J_A) &amp;&amp; !(joy_prev &amp; J_A)) score += <span class="tok-num">10</span>;
+  <span class="tok-fn">move_sprite</span>(<span class="tok-num">0</span>, player_x, player_y);
+  <span class="tok-fn">wait_vbl_done</span>();
+}`,
+  },
+  {
+    id: 'sfx-sequencer',
+    label: '128 Hz Chiptune',
+    icon: 'sound',
+    badge: 'REGISTER-EXACT APU',
+    summary:
+      'Use instant SoundPreset effects or compose multi-channel 128 Hz hardware-timer SFX sequences with exact duty cycles, envelopes, and echo voices.',
+    kotlinRaw: `val coinSfx by soundEffect { preset(SoundPreset.COIN) }
+
+val magicMissile by soundEffect {
+    channel(SoundChannel.PULSE1)
+    sequence {
+        pulse1 {
+            for (freq in listOf(0x76B, 0x77B, 0x782, 0x7AC)) {
+                step(ticks = 15) {
+                    frequency = freq
+                    envelope = decreasing(volume = 10, pace = 1)
+                    duty = DutyCycle.TWELVE_POINT_FIVE
+                    trigger = true
+                }
+            }
+        }
+    }
+}`,
+    kotlinHtml: `<span class="tok-kw">val</span> coinSfx <span class="tok-kw">by</span> <span class="tok-fn">soundEffect</span> { <span class="tok-fn">preset</span>(<span class="tok-type">SoundPreset</span>.COIN) }
+
+<span class="tok-kw">val</span> magicMissile <span class="tok-kw">by</span> <span class="tok-fn">soundEffect</span> {
+  <span class="tok-fn">channel</span>(<span class="tok-type">SoundChannel</span>.PULSE1)
+  <span class="tok-fn">sequence</span> {
+    <span class="tok-fn">pulse1</span> {
+      <span class="tok-kw">for</span> (freq <span class="tok-kw">in</span> <span class="tok-fn">listOf</span>(<span class="tok-num">0x76B</span>, <span class="tok-num">0x77B</span>, <span class="tok-num">0x782</span>, <span class="tok-num">0x7AC</span>)) {
+        <span class="tok-fn">step</span>(ticks = <span class="tok-num">15</span>) {
+          frequency = freq
+          envelope = <span class="tok-fn">decreasing</span>(volume = <span class="tok-num">10</span>, pace = <span class="tok-num">1</span>)
+          duty = <span class="tok-type">DutyCycle</span>.TWELVE_POINT_FIVE
+          trigger = <span class="tok-kw">true</span>
+        }
+      }
+    }
+  }
+}`,
+    cHtml: `<span class="tok-com">// Eliminated ISR timer state machines &amp; raw NRxx hex:</span>
+NR52_REG = <span class="tok-num">0x80</span>; NR50_REG = <span class="tok-num">0x77</span>; NR51_REG = <span class="tok-num">0xFF</span>;
+
+<span class="tok-com">// Manual 128 Hz TIM_ISR tick counter + step lookup:</span>
+<span class="tok-kw">void</span> <span class="tok-fn">sfx_tick_isr</span>(<span class="tok-kw">void</span>) {
+  <span class="tok-kw">if</span> (--sfx_hold_ticks == <span class="tok-num">0</span>) {
+    NR11_REG = <span class="tok-num">0x00</span>;
+    NR12_REG = <span class="tok-num">0xA1</span>;
+    NR13_REG = freq_table[step] &amp; <span class="tok-num">0xFF</span>;
+    NR14_REG = <span class="tok-num">0x80</span> | (freq_table[step] &gt;&gt; <span class="tok-num">8</span>);
+    sfx_hold_ticks = <span class="tok-num">15</span>;
+    step++;
+  }
+} <span class="tok-com">// + unplayed SFX dead-code pruning at compile time!</span>`,
+  },
+  {
+    id: 'gbc-rpg',
+    label: 'GBC & RPG DSL',
+    icon: 'palette',
+    badge: 'VBK1 + RPG RUNTIME',
+    summary:
+      'Target GBC-only with dual-VRAM bank fonts (VBK1), lossless RGB888 palettes, and first-class RPG status effects, encounters, and turn battles.',
+    kotlinRaw: `val encounterChain = game("EncounterChain") {
+    config {
+        target(GbcTarget.GBC_ONLY)
+        fontVramBank(VramBank.VBK1)
+    }
+
+    val dungeonColors by bgPalette {
+        color0(Color.rgb888(232, 216, 176))
+        color1(Color.rgb888(200, 152, 96))
+        color2(Color.rgb888(120, 72, 56))
+        color3(Color.rgb888(40, 24, 16))
+    }
+
+    val poison by statusEffect {
+        debuff(); duration(3); damagePerTurn(4)
+    }
+    val burn by statusEffect {
+        debuff(); duration(2); damagePerTurn(6)
+        opposes(poison) // one-slot replacement rule
+    }
+}`,
+    kotlinHtml: `<span class="tok-kw">val</span> encounterChain = <span class="tok-fn">game</span>(<span class="tok-str">"EncounterChain"</span>) {
+  <span class="tok-fn">config</span> {
+    <span class="tok-fn">target</span>(<span class="tok-type">GbcTarget</span>.GBC_ONLY)
+    <span class="tok-fn">fontVramBank</span>(<span class="tok-type">VramBank</span>.VBK1)
+  }
+
+  <span class="tok-kw">val</span> dungeonColors <span class="tok-kw">by</span> <span class="tok-fn">bgPalette</span> {
+    <span class="tok-fn">color0</span>(<span class="tok-type">Color</span>.<span class="tok-fn">rgb888</span>(<span class="tok-num">232</span>, <span class="tok-num">216</span>, <span class="tok-num">176</span>))
+    <span class="tok-fn">color1</span>(<span class="tok-type">Color</span>.<span class="tok-fn">rgb888</span>(<span class="tok-num">200</span>, <span class="tok-num">152</span>, <span class="tok-num">96</span>))
+    <span class="tok-fn">color2</span>(<span class="tok-type">Color</span>.<span class="tok-fn">rgb888</span>(<span class="tok-num">120</span>, <span class="tok-num">72</span>, <span class="tok-num">56</span>))
+    <span class="tok-fn">color3</span>(<span class="tok-type">Color</span>.<span class="tok-fn">rgb888</span>(<span class="tok-num">40</span>, <span class="tok-num">24</span>, <span class="tok-num">16</span>))
+  }
+
+  <span class="tok-kw">val</span> poison <span class="tok-kw">by</span> <span class="tok-fn">statusEffect</span> {
+    <span class="tok-fn">debuff</span>(); <span class="tok-fn">duration</span>(<span class="tok-num">3</span>); <span class="tok-fn">damagePerTurn</span>(<span class="tok-num">4</span>)
+  }
+  <span class="tok-kw">val</span> burn <span class="tok-kw">by</span> <span class="tok-fn">statusEffect</span> {
+    <span class="tok-fn">debuff</span>(); <span class="tok-fn">duration</span>(<span class="tok-num">2</span>); <span class="tok-fn">damagePerTurn</span>(<span class="tok-num">6</span>)
+    <span class="tok-fn">opposes</span>(poison) <span class="tok-com">// replaces poison cleanly</span>
+  }
+}`,
+    cHtml: `<span class="tok-com">// Generated C handles VBK banking, RGB555 &amp; RPG tables:</span>
+VBK_REG = <span class="tok-num">1</span>; <span class="tok-com">// Load font into VRAM bank 1</span>
+<span class="tok-fn">set_bkg_data</span>(FONT_BASE, FONT_COUNT, font_tiles);
+VBK_REG = <span class="tok-num">0</span>; <span class="tok-com">// Keep dungeon tiles safe in VBK0</span>
+
+<span class="tok-kw">const</span> <span class="tok-type">palette_color_t</span> dungeon_pal[] = {
+  <span class="tok-fn">RGB8</span>(<span class="tok-num">232</span>,<span class="tok-num">216</span>,<span class="tok-num">176</span>), <span class="tok-fn">RGB8</span>(<span class="tok-num">200</span>,<span class="tok-num">152</span>,<span class="tok-num">96</span>),
+  <span class="tok-fn">RGB8</span>(<span class="tok-num">120</span>,<span class="tok-num">72</span>,<span class="tok-num">56</span>),   <span class="tok-fn">RGB8</span>(<span class="tok-num">40</span>,<span class="tok-num">24</span>,<span class="tok-num">16</span>)
+};
+<span class="tok-fn">set_bkg_palette</span>(<span class="tok-num">0</span>, <span class="tok-num">1</span>, dungeon_pal);
+<span class="tok-com">// + auto-generated status tick loops, opposition masks,</span>
+<span class="tok-com">//   per-scene palette swaps &amp; HUD redraw brackets</span>`,
+  },
+  {
+    id: 'platformer-gbc',
+    label: 'GBC Platformer',
+    icon: 'sprite',
+    badge: 'AUTO MBC1 BANKS',
+    summary:
+      'Dual-mode DMG + GBC targeting, MBC1 automatic ROM bank allocation, and built-in platformer physics with variable jump hold.',
+    kotlinRaw: `val platformer = game("PlatformerTemplate") {
+    config {
+        cartridge(Cartridge.MBC1)
+        target(GbcTarget.GBC_COMPATIBLE)
+    }
+
+    val gameplay by scene()
+
+    platformerPhysics {
+        scene(gameplay)
+        gravity(2)
+        jumpForce(8)
+        terminalVelocity(12)
+        jumpHold(20)
+        solidThreshold(17)
+    }
+}`,
+    kotlinHtml: `<span class="tok-kw">val</span> platformer = <span class="tok-fn">game</span>(<span class="tok-str">"PlatformerTemplate"</span>) {
+  <span class="tok-fn">config</span> {
+    <span class="tok-fn">cartridge</span>(<span class="tok-type">Cartridge</span>.MBC1)
+    <span class="tok-fn">target</span>(<span class="tok-type">GbcTarget</span>.GBC_COMPATIBLE)
+  }
+
+  <span class="tok-kw">val</span> gameplay <span class="tok-kw">by</span> <span class="tok-fn">scene</span>()
+
+  <span class="tok-com">// romBanks auto-derived by BankingAnalysisPass!</span>
+  <span class="tok-fn">platformerPhysics</span> {
+    <span class="tok-fn">scene</span>(gameplay)
+    <span class="tok-fn">gravity</span>(<span class="tok-num">2</span>)
+    <span class="tok-fn">jumpForce</span>(<span class="tok-num">8</span>)
+    <span class="tok-fn">terminalVelocity</span>(<span class="tok-num">12</span>)
+    <span class="tok-fn">jumpHold</span>(<span class="tok-num">20</span>)
+    <span class="tok-fn">solidThreshold</span>(<span class="tok-num">17</span>)
+  }
+}`,
+    cHtml: `<span class="tok-com">// Eliminated C boilerplate across multiple ROM banks:</span>
+<span class="tok-kw">#pragma</span> bank <span class="tok-num">2</span>
+<span class="tok-kw">if</span> (_cpu == CGB_TYPE) {
+  <span class="tok-fn">set_bkg_palette</span>(<span class="tok-num">0</span>, <span class="tok-num">4</span>, world1_palettes);
+  <span class="tok-fn">set_sprite_palette</span>(<span class="tok-num">0</span>, <span class="tok-num">2</span>, player_palettes);
+}
+<span class="tok-fn">SWITCH_ROM</span>(<span class="tok-fn">BANK</span>(world1_tileset));
+<span class="tok-fn">set_bkg_data</span>(<span class="tok-num">0</span>, <span class="tok-num">64</span>, world1_tileset);
+<span class="tok-com">// + manual jumpHold timer, IsTileSolid() lookup,</span>
+<span class="tok-com">//   fixed-point velocity clamping, &amp; bank trampolines</span>`,
+  },
+  {
+    id: 'testing-mcp',
+    label: 'ROM Testing & MCP',
+    icon: 'emulator',
+    badge: '4-TIER ROM VERIFIED',
+    summary:
+      'Run compiled .gb/.gbc ROMs headlessly in JUnit 5 via Coffee-GB, diff every frame against the DSL interpreter via .noi symbols, or drive live sessions with gbkt-mcp-server.',
+    kotlinRaw: `class PongStepAgentTest {
+    @JvmField
+    @RegisterExtension
+    val game = GbktTestExtension("pong")
+
+    @Test
+    fun \`title screen shows PONG\`() {
+        val obs = game.stepN(120)
+        assertScene(obs, "title")
+        assertTextOnScreen(obs, "PONG")
+        assertVariable(obs, "p1Score", 0)
+    }
+}`,
+    kotlinHtml: `<span class="tok-kw">class</span> <span class="tok-type">PongStepAgentTest</span> {
+  <span class="tok-type">@JvmField</span>
+  <span class="tok-type">@RegisterExtension</span>
+  <span class="tok-kw">val</span> game = <span class="tok-type">GbktTestExtension</span>(<span class="tok-str">"pong"</span>)
+
+  <span class="tok-type">@Test</span>
+  <span class="tok-kw">fun</span> <span class="tok-fn">\`title screen shows PONG\`</span>() {
+    <span class="tok-kw">val</span> obs = game.<span class="tok-fn">stepN</span>(<span class="tok-num">120</span>)
+    <span class="tok-fn">assertScene</span>(obs, <span class="tok-str">"title"</span>)
+    <span class="tok-fn">assertTextOnScreen</span>(obs, <span class="tok-str">"PONG"</span>)
+    <span class="tok-fn">assertVariable</span>(obs, <span class="tok-str">"p1Score"</span>, <span class="tok-num">0</span>)
+  }
+}`,
+    cHtml: `<span class="tok-com">// 4-Tier Verification built right into gbkt:</span>
+<span class="tok-com">// Tier 1   -> Fast JVM DSL simulation tests</span>
+<span class="tok-com">// Tier 1.5 -> Differential Oracle: frame-by-frame</span>
+<span class="tok-com">//             RAM diff via .noi symbol tables!</span>
+<span class="tok-com">// Tier 2   -> Headless Coffee-GB JUnit 5 +</span>
+<span class="tok-com">//             pixel-exact assertGoldenMatch()</span>
+<span class="tok-com">// Tier 3   -> gbkt-mcp-server: AI playtesting +</span>
+<span class="tok-com">//             emulator_audio_capture evidence</span>
+<span class="tok-com">// Auto-captures PNG + JSON RAM dump on any failure!</span>`,
+  },
+];
+---
+
+<section id="dsl-vs-c" class="section">
+  <div class="container">
+    <span class="section-eyebrow">
+      <PixelIcon name="kotlin" size={16} />
+      WHY GBKT?
+    </span>
+    <h2 class="section-title">WRITE KOTLIN. COMPILE REAL C.</h2>
+    <p class="section-lead">
+      Every Game Boy developer loves the hardware — nobody loves debugging <code>uint8_t</code> bitmasks,
+      manual OAM indices, raw <code>NR12_REG</code> hex envelopes, or forgotten <code>SWITCH_ROM</code> bank trampolines at 2 AM.
+    </p>
+
+    <div class="code-deck" data-tabs-root>
+      <!-- Single-row horizontally scrollable accessible tablist -->
+      <div class="tablist" role="tablist" aria-label="Kotlin DSL versus GBDK C comparisons">
+        {tabs.map((tab, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${tab.id}`}
+            class="tab-btn"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            data-tab-target={`panel-${tab.id}`}
+          >
+            <PixelIcon name={tab.icon} size={18} />
+            <span>{tab.label}</span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Panels share a single grid cell so hidden="until-found" leaves zero layout gaps -->
+      <div class="panels-stack">
+        {tabs.map((tab, i) => (
+          <div
+            role="tabpanel"
+            id={`panel-${tab.id}`}
+            aria-labelledby={`tab-${tab.id}`}
+            class="tab-panel"
+            hidden={i === 0 ? undefined : 'until-found'}
+            tabindex={i === 0 ? 0 : undefined}
+          >
+            <div class="panel-frame pixel-card">
+              <div class="panel-summary-bar">
+                <span class="px-badge panel-badge">{tab.badge}</span>
+                <p class="panel-summary">{tab.summary}</p>
+              </div>
+
+              <div class="split-code">
+                <!-- Left: gbkt Kotlin DSL -->
+                <div class="code-pane code-pane--kotlin">
+                  <div class="pane-header">
+                    <span class="pane-title">
+                      <PixelIcon name="kotlin" size={14} />
+                      <span>GBKT KOTLIN DSL</span>
+                    </span>
+                    <button
+                      type="button"
+                      class="mini-copy"
+                      data-copy-text={tab.kotlinRaw}
+                      aria-label={`Copy ${tab.label} Kotlin snippet`}
+                    >
+                      <span class="icon-copy"><PixelIcon name="copy" size={14} /></span>
+                      <span class="icon-check" hidden><PixelIcon name="check" size={14} /></span>
+                      <span class="copy-label">Copy</span>
+                    </button>
+                  </div>
+                  <pre class="code-block"><code set:html={tab.kotlinHtml} /></pre>
+                </div>
+
+                <!-- Right: Raw GBDK C -->
+                <div class="code-pane code-pane--c">
+                  <div class="pane-header">
+                    <span class="pane-title">
+                      <PixelIcon name="cpu" size={14} />
+                      <span>RAW GBDK C EQUIVALENT</span>
+                    </span>
+                    <span class="pane-tag">GENERATED FOR YOU</span>
+                  </div>
+                  <pre class="code-block"><code set:html={tab.cHtml} /></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector('[data-tabs-root]');
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+
+    function selectTab(nextTab: HTMLButtonElement, moveFocus = false) {
+      const targetId = nextTab.dataset.tabTarget;
+      for (const tab of tabs) {
+        const active = tab === nextTab;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+      }
+      for (const panel of panels) {
+        const active = panel.id === targetId;
+        if (active) {
+          panel.removeAttribute('hidden');
+          panel.tabIndex = 0;
+        } else {
+          panel.setAttribute('hidden', 'until-found');
+          panel.removeAttribute('tabindex');
+        }
+      }
+      nextTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (moveFocus) nextTab.focus();
+    }
+
+    for (const tab of tabs) {
+      tab.addEventListener('click', () => selectTab(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        const idx = tabs.indexOf(tab);
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          selectTab(tabs[(idx + 1) % tabs.length], true);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          selectTab(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          selectTab(tabs[0], true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          selectTab(tabs[tabs.length - 1], true);
+        }
+      });
+    }
+
+    for (const panel of panels) {
+      panel.addEventListener('beforematch', () => {
+        const matchingTab = tabs.find((t) => t.dataset.tabTarget === panel.id);
+        if (matchingTab) selectTab(matchingTab, false);
+      });
+    }
+  }
+</script>
+
+<style>
+  .code-deck {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .tablist {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    scroll-snap-type: inline proximity;
+  }
+
+  .tab-btn {
+    position: relative;
+    flex: none;
+    scroll-snap-align: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 44px;
+    padding: 0.55rem 1rem;
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+    border: 2px solid var(--border-frame);
+    box-shadow: 3px 3px 0 var(--shadow-color);
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 100ms ease, color 100ms ease, border-color 100ms ease;
+  }
+
+  :root[data-palette='y2k'] .tab-btn {
+    border-color: var(--border-hard);
+  }
+
+  .tab-btn:hover {
+    background: var(--bg-raised);
+    color: var(--ink-primary);
+  }
+
+  .tab-btn[aria-selected='true'] {
+    background: var(--bg-raised);
+    color: var(--accent-lime);
+    border-color: var(--accent-lime);
+  }
+
+  :root[data-palette='y2k'] .tab-btn[aria-selected='true'] {
+    background: var(--accent-yellow);
+    color: var(--ink-on-accent);
+    border-color: var(--border-hard);
+  }
+
+  .tab-btn[aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -2px;
+    border-block-end: 4px solid var(--accent-lime);
+  }
+
+  :root[data-palette='y2k'] .tab-btn[aria-selected='true']::after {
+    border-block-end-color: var(--border-hard);
+  }
+
+  .panels-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  .tab-panel {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .panel-frame {
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  .panel-summary-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding: 0.95rem 1.25rem;
+    background: var(--bg-raised);
+    border-block-end: 2px solid var(--border-frame);
+  }
+
+  .panel-badge {
+    background: var(--accent-purple);
+    color: #ffffff;
+  }
+
+  :root[data-palette='dmg'] .panel-badge {
+    background: var(--accent-lime);
+    color: var(--ink-on-accent);
+  }
+
+  .panel-summary {
+    margin: 0;
+    font-size: 0.98rem;
+    color: var(--ink-primary);
+  }
+
+  .split-code {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (min-width: 900px) {
+    .split-code {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+  }
+
+  .code-pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--bg-code);
+  }
+
+  .code-pane--kotlin {
+    border-block-end: 2px solid var(--border-frame);
+  }
+
+  @media (min-width: 900px) {
+    .code-pane--kotlin {
+      border-block-end: 0;
+      border-inline-end: 2px solid var(--border-frame);
+    }
+  }
+
+  .pane-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 1rem;
+    background: var(--bg-void);
+    border-block-end: 2px solid var(--border-frame);
+    font-family: var(--font-pixel);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent-lime);
+  }
+
+  .code-pane--c .pane-header {
+    color: var(--accent-cyan);
+  }
+
+  .pane-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .pane-tag {
+    padding: 0.15rem 0.45rem;
+    background: var(--bg-raised);
+    color: var(--ink-secondary);
+    border: 2px solid var(--border-frame);
+    font-size: 0.62rem;
+  }
+
+  :root[data-palette='y2k'] .pane-tag {
+    background: var(--accent-yellow);
+    color: var(--ink-on-accent);
+    border-color: var(--border-hard);
+  }
+
+  .mini-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-block-size: 30px;
+    padding: 0.2rem 0.55rem;
+    background: var(--accent-lime);
+    color: var(--ink-on-accent);
+    border: 2px solid var(--border-hard);
+    font-family: var(--font-pixel);
+    font-size: 0.64rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mini-copy:hover {
+    background: var(--accent-yellow);
+  }
+
+  @media (forced-colors: active) {
+    .tab-btn[aria-selected='true']::after {
+      border-block-end: 5px solid Highlight;
+    }
+  }
+</style>

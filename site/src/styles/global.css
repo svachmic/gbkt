@@ -1,0 +1,525 @@
+/* ==========================================================================
+   gbkt — CALIBRATED 80s / 90s / 00s PIXEL CARTRIDGE DESIGN SYSTEM
+   70% calm dark stage · 20% crisp high-contrast ink · 10% loud retro neon pop
+   ========================================================================== */
+
+:root {
+  --in-oklab: ;
+  --in-oklch: ;
+
+  /* Font stacks: Pixel display for hero/stamps, clean geometric sans for fast reading */
+  --font-display: 'Press Start 2P', monospace;
+  --font-pixel: 'Silkscreen', monospace;
+  --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Default palette: GBC HYPER (Calibrated — Deep Stage + Focused Neon Pop) */
+  color-scheme: dark;
+  --bg-void: #0a0815;
+  --bg-page: #0f0d1d;
+  --bg-surface: #17142b;
+  --bg-raised: #201c3a;
+  --bg-code: #0c0a18;
+  --bg-grid-dot: rgba(139, 122, 214, 0.1);
+
+  --ink-primary: #f5f4fc;
+  --ink-secondary: #cbc6e6;
+  --ink-muted: #9790bd;
+  --ink-on-accent: #0a0815;
+
+  --border-hard: #06040e;
+  --border-frame: #3d356b;
+  --border-hi: #7f52ff;
+
+  --accent-lime: #b6ff00;
+  --accent-lime-hi: #e8ff99;
+  --accent-cyan: #22e6ff;
+  --accent-cyan-hi: #b8fbff;
+  --accent-magenta: #ff2e97;
+  --accent-yellow: #ffe44d;
+  --accent-yellow-hi: #fff8b3;
+  --accent-orange: #ff8a24;
+  --accent-purple: #8459ff;
+
+  --shadow-color: #05030c;
+  --shadow-accent: #7f52ff;
+  --shadow-cyan: #22e6ff;
+
+  /* Logo tokens */
+  --logo-outline: #090716;
+  --logo-shell: #7f52ff;
+  --logo-shell-hi: #b79cff;
+  --logo-shell-lo: #4523a8;
+  --logo-groove: #341887;
+  --logo-recess: #181038;
+  --logo-screen: #110c26;
+
+  /* Syntax highlighting (calm, high-contrast >= 7:1 on --bg-code) */
+  --syn-kw: #ff77bd;
+  --syn-fn: #66ecff;
+  --syn-str: #c7ff66;
+  --syn-num: #ffe97d;
+  --syn-type: #cbb2ff;
+  --syn-comment: #8b84b8;
+  --syn-plain: #eeecfa;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+    --in-oklch: in oklch;
+  }
+}
+
+/* ==========================================================================
+   PALETTE 2: DMG-01 PEA SOUP (Authentic 1989 4-Shade Olive Game Boy LCD)
+   ========================================================================== */
+:root[data-palette='dmg'] {
+  color-scheme: dark;
+  --bg-void: #071907;
+  --bg-page: #0f300f;
+  --bg-surface: #173e17;
+  --bg-raised: #204f20;
+  --bg-code: #0a220a;
+  --bg-grid-dot: rgba(155, 188, 15, 0.11);
+
+  --ink-primary: #e5f3b0;
+  --ink-secondary: #c4dc7c;
+  --ink-muted: #93b528;
+  --ink-on-accent: #071907;
+
+  --border-hard: #071907;
+  --border-frame: #467330;
+  --border-hi: #9bbc0f;
+
+  --accent-lime: #b5d936;
+  --accent-lime-hi: #e5f3b0;
+  --accent-cyan: #9bbc0f;
+  --accent-cyan-hi: #cadc9f;
+  --accent-magenta: #8bac0f;
+  --accent-yellow: #d7ee7a;
+  --accent-yellow-hi: #eef9be;
+  --accent-orange: #9bbc0f;
+  --accent-purple: #306230;
+
+  --shadow-color: #051305;
+  --shadow-accent: #467330;
+  --shadow-cyan: #8bac0f;
+
+  --logo-outline: #071907;
+  --logo-shell: #306230;
+  --logo-shell-hi: #8bac0f;
+  --logo-shell-lo: #173e17;
+  --logo-groove: #0f300f;
+  --logo-recess: #071907;
+  --logo-screen: #0a220a;
+
+  --syn-kw: #eef9be;
+  --syn-fn: #c4dc7c;
+  --syn-str: #b5d936;
+  --syn-num: #e5f3b0;
+  --syn-type: #d7ee7a;
+  --syn-comment: #7fa326;
+  --syn-plain: #d7ee7a;
+}
+
+/* ==========================================================================
+   PALETTE 3: POCKET Y2K (Clean 90s/00s Zine Print — Crisp Paper + Ink)
+   ========================================================================== */
+:root[data-palette='y2k'] {
+  color-scheme: light;
+  --bg-void: #12101f;
+  --bg-page: #f5f2e8;
+  --bg-surface: #ffffff;
+  --bg-raised: #ede8d8;
+  --bg-code: #141126;
+  --bg-grid-dot: rgba(18, 16, 31, 0.065);
+
+  --ink-primary: #12101f;
+  --ink-secondary: #34304d;
+  --ink-muted: #5a5478;
+  --ink-on-accent: #12101f;
+
+  --border-hard: #12101f;
+  --border-frame: #2c2745;
+  --border-hi: #5b2eff;
+
+  --accent-lime: #a4eb00;
+  --accent-lime-hi: #d8ff70;
+  --accent-cyan: #009ec7;
+  --accent-cyan-hi: #8cf0ff;
+  --accent-magenta: #d91463;
+  --accent-yellow: #ffd900;
+  --accent-yellow-hi: #fff599;
+  --accent-orange: #e8590c;
+  --accent-purple: #5b2eff;
+
+  --shadow-color: #12101f;
+  --shadow-accent: #5b2eff;
+  --shadow-cyan: #009ec7;
+
+  --logo-outline: #12101f;
+  --logo-shell: #5b2eff;
+  --logo-shell-hi: #9e82ff;
+  --logo-shell-lo: #31129c;
+  --logo-groove: #220b70;
+  --logo-recess: #12101f;
+  --logo-screen: #141126;
+
+  --syn-kw: #ff77bd;
+  --syn-fn: #66ecff;
+  --syn-str: #c7ff66;
+  --syn-num: #ffe97d;
+  --syn-type: #cbb2ff;
+  --syn-comment: #958ec4;
+  --syn-plain: #f5f4fc;
+}
+
+/* ==========================================================================
+   BASE RESET & TYPOGRAPHY
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-page);
+  background-image: radial-gradient(var(--bg-grid-dot) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+  color: var(--ink-primary);
+  overflow-x: clip;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:where(a:any-link, button, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent-yellow);
+  outline-offset: 3px;
+}
+
+:root[data-palette='y2k'] :where(a:any-link, button, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent-purple);
+  outline-offset: 3px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  padding: 12px 18px;
+  background: var(--accent-yellow);
+  color: var(--ink-on-accent);
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 3px solid var(--border-hard);
+  box-shadow: 4px 4px 0 var(--shadow-color);
+}
+
+/* ==========================================================================
+   LAYOUT CONTAINERS & SECTION RHYTHM
+   ========================================================================== */
+.container {
+  width: min(1200px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .container {
+    width: min(1200px, 100% - 3rem);
+  }
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+  scroll-margin-top: 84px;
+}
+
+/* Subtle 8px Pixel Checkerboard Dither Band Divider (keeps retro craft, zero eye strain) */
+.pixel-dither-band {
+  height: 8px;
+  width: 100%;
+  background: repeating-conic-gradient(var(--border-frame) 0 25%, transparent 0 50%) 0 0 / 8px 8px;
+  border-block-start: 2px solid var(--border-hard);
+  border-block-end: 2px solid var(--border-hard);
+  opacity: 0.65;
+}
+
+.pixel-stripe-band {
+  height: 8px;
+  width: 100%;
+  background: repeating-conic-gradient(var(--border-frame) 0 25%, transparent 0 50%) 0 0 / 8px 8px;
+  border-block-start: 2px solid var(--border-hard);
+  border-block-end: 2px solid var(--border-hard);
+  opacity: 0.65;
+}
+
+/* ==========================================================================
+   CALIBRATED HEADINGS, TAGS, CARDS, BUTTONS
+   ========================================================================== */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.7rem;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-pixel);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--bg-raised);
+  color: var(--accent-lime);
+  border: 2px solid var(--border-frame);
+  box-shadow: 3px 3px 0 var(--shadow-color);
+}
+
+:root[data-palette='y2k'] .section-eyebrow {
+  background: var(--accent-yellow);
+  color: var(--ink-on-accent);
+  border-color: var(--border-hard);
+}
+
+/* Section H2: Bold, razor-sharp Space Grotesk — scannable in half a second */
+.section-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-body);
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+}
+
+.section-lead {
+  margin: 0 0 2.5rem;
+  max-width: 64ch;
+  font-size: clamp(1.02rem, 1.25vw, 1.14rem);
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.section-lead code {
+  padding: 0.1rem 0.38rem;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--bg-raised);
+  color: var(--accent-cyan);
+  border: 1px solid var(--border-frame);
+}
+
+:root[data-palette='y2k'] .section-lead code {
+  background: var(--bg-raised);
+  color: var(--accent-purple);
+  border-color: var(--border-frame);
+}
+
+/* Crisp Pixel Card — calm 2px structural border + hard pixel drop shadow */
+.pixel-card {
+  position: relative;
+  background: var(--bg-surface);
+  border: 2px solid var(--border-frame);
+  box-shadow: 5px 5px 0 var(--shadow-color);
+}
+
+:root[data-palette='y2k'] .pixel-card {
+  border-color: var(--border-hard);
+  box-shadow: 5px 5px 0 var(--shadow-color);
+}
+
+/* Tactile Arcade Pixel Buttons */
+.px-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-block-size: 46px;
+  padding: 0.7rem 1.2rem;
+  font-family: var(--font-pixel);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: 3px solid var(--border-hard);
+  box-shadow:
+    inset -3px -3px 0 rgba(0, 0, 0, 0.24),
+    inset 3px 3px 0 rgba(255, 255, 255, 0.24),
+    4px 4px 0 var(--shadow-color);
+  transition: transform 80ms steps(2), box-shadow 80ms steps(2), background-color 120ms ease;
+}
+
+.px-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow:
+    inset -3px -3px 0 rgba(0, 0, 0, 0.24),
+    inset 3px 3px 0 rgba(255, 255, 255, 0.3),
+    6px 6px 0 var(--shadow-color);
+}
+
+.px-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 2px 2px 0 rgba(0, 0, 0, 0.3),
+    2px 2px 0 var(--shadow-color);
+}
+
+.px-btn--primary {
+  background: var(--accent-lime);
+  color: var(--ink-on-accent);
+}
+
+.px-btn--secondary {
+  background: var(--bg-raised);
+  color: var(--ink-primary);
+  border-color: var(--accent-purple);
+}
+
+:root[data-palette='dmg'] .px-btn--secondary {
+  border-color: var(--accent-lime);
+}
+
+:root[data-palette='y2k'] .px-btn--secondary {
+  background: #ffffff;
+  color: var(--ink-primary);
+  border-color: var(--border-hard);
+}
+
+.px-btn--secondary:hover {
+  background: var(--accent-purple);
+  color: #ffffff;
+  border-color: var(--border-hard);
+}
+
+:root[data-palette='dmg'] .px-btn--secondary:hover {
+  background: var(--accent-yellow);
+  color: var(--ink-on-accent);
+}
+
+.px-btn--ghost {
+  background: transparent;
+  color: var(--ink-secondary);
+  border-color: var(--border-frame);
+  box-shadow: 4px 4px 0 var(--shadow-color);
+}
+
+.px-btn--ghost:hover {
+  background: var(--bg-raised);
+  color: var(--ink-primary);
+}
+
+/* Pixel Badge */
+.px-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.55rem;
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 2px solid var(--border-hard);
+  box-shadow: 2px 2px 0 var(--shadow-color);
+}
+
+/* ==========================================================================
+   SYNTAX HIGHLIGHTING TOKENS (High Legibility)
+   ========================================================================== */
+.code-block {
+  margin: 0;
+  padding: 1.25rem 1.35rem;
+  overflow-x: auto;
+  background: var(--bg-code);
+  color: var(--syn-plain);
+  font-family: var(--font-mono);
+  font-size: 0.87rem;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.code-block code {
+  font-family: inherit;
+}
+
+.tok-kw { color: var(--syn-kw); font-weight: 600; }
+.tok-fn { color: var(--syn-fn); }
+.tok-str { color: var(--syn-str); }
+.tok-num { color: var(--syn-num); }
+.tok-type { color: var(--syn-type); }
+.tok-com { color: var(--syn-comment); font-style: italic; }
+
+/* ==========================================================================
+   GLOBAL MOTION PAUSE & FORCED COLORS
+   ========================================================================== */
+:root[data-motion='paused'] *,
+:root[data-motion='paused'] *::before,
+:root[data-motion='paused'] *::after {
+  animation-play-state: paused !important;
+}
+
+@media (forced-colors: active) {
+  .pixel-card,
+  .px-btn,
+  .px-badge,
+  .section-eyebrow {
+    border: 2px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .pixel-dither-band,
+  .pixel-stripe-band {
+    border-block: 2px solid CanvasText;
+    background: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .px-btn {
+    min-block-size: 52px;
+  }
+}

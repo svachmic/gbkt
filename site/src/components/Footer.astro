@@ -1,0 +1,141 @@
+---
+import GbktLogo from './GbktLogo.astro';
+import PixelIcon from './PixelIcon.astro';
+---
+
+<footer class="site-footer">
+  <div class="pixel-stripe-band" aria-hidden="true"></div>
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <GbktLogo variant="full" height={40} />
+      <p class="footer-pitch">
+        <strong>YOUR GAMES ARE YOURS.</strong> gbkt is open-source under the
+        <a href="https://github.com/svachmic/gbkt/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">Mozilla Public License 2.0</a>.
+        ROMs and games you create belong 100% to you under any license you choose.
+      </p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer">
+      <div class="footer-col">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/svachmic/gbkt" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+          <li><a href="https://github.com/svachmic/gbkt/blob/master/context/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture Guide</a></li>
+          <li><a href="https://github.com/svachmic/gbkt/blob/master/context/DSL_REFERENCE.md" target="_blank" rel="noopener noreferrer">DSL Reference</a></li>
+          <li><a href="https://github.com/svachmic/gbkt/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Ecosystem</h2>
+        <ul>
+          <li><a href="https://github.com/gbdk-2020/gbdk-2020" target="_blank" rel="noopener noreferrer">GBDK-2020 Toolchain</a></li>
+          <li><a href="https://gbdev.io/pandocs/" target="_blank" rel="noopener noreferrer">Pan Docs Hardware Bible</a></li>
+          <li><a href="https://mgba.io/" target="_blank" rel="noopener noreferrer">mGBA Emulator</a></li>
+          <li><a href="#brand-kit">Pixel Brand Assets</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span>
+        <PixelIcon name="cartridge" size={14} />
+        BUILT FOR 4.19 MHz SILICON · DMG-01 &amp; CGB-001
+      </span>
+      <span>GAME BOY IS A TRADEMARK OF NINTENDO. GBKT IS AN INDEPENDENT OPEN-SOURCE PROJECT.</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--bg-void);
+    color: #f8f7ff;
+    margin-top: 2rem;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-block: 3rem;
+  }
+
+  @media (min-width: 820px) {
+    .footer-inner {
+      grid-template-columns: 1.3fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .footer-pitch {
+    margin: 1rem 0 0;
+    max-width: 48ch;
+    font-size: 0.94rem;
+    color: #d5cff7;
+  }
+
+  .footer-pitch a {
+    color: var(--accent-lime);
+    font-weight: 700;
+  }
+
+  .footer-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .footer-col h2 {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-pixel);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--accent-yellow);
+  }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .footer-col a {
+    font-size: 0.9rem;
+    color: #d5cff7;
+    text-decoration: none;
+  }
+
+  .footer-col a:hover {
+    color: var(--accent-cyan);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .footer-bottom {
+    border-block-start: 3px solid var(--border-frame);
+    padding-block: 1rem;
+    background: rgba(0, 0, 0, 0.35);
+  }
+
+  .footer-bottom-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    font-family: var(--font-pixel);
+    font-size: 0.65rem;
+    color: #aba2df;
+  }
+
+  .footer-bottom-inner span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+</style>

@@ -1,0 +1,47 @@
+---
+import { PIXEL_ICONS, type PixelIconName } from '../data/pixelIcons';
+
+interface Props {
+  name: PixelIconName;
+  size?: number;
+  class?: string;
+  label?: string;
+}
+
+const { name, size = 24, class: className = '', label } = Astro.props;
+const icon = PIXEL_ICONS[name];
+const isDecorative = !label;
+
+const fillVarMap = {
+  currentColor: 'currentColor',
+  accent: 'var(--px-icon-accent, var(--accent-lime))',
+  secondary: 'var(--px-icon-secondary, var(--accent-cyan))',
+  highlight: 'var(--px-icon-highlight, var(--accent-yellow))',
+  ink: 'var(--bg-void)',
+} as const;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 16 16"
+  width={size}
+  height={size}
+  shape-rendering="crispEdges"
+  class:list={['pixel-icon', className]}
+  role={isDecorative ? undefined : 'img'}
+  aria-label={isDecorative ? undefined : label}
+  aria-hidden={isDecorative ? 'true' : undefined}
+>
+  {icon.layers.map((layer) => (
+    <path d={layer.d} fill={fillVarMap[layer.fill]} />
+  ))}
+</svg>
+
+<style>
+  .pixel-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    image-rendering: pixelated;
+    vertical-align: middle;
+  }
+</style>

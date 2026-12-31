@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="Cartridge">
+  <path fill="#f8f7ff" d="M2 1h10v1h1v1h1v12H2V1zm1 1v12h10V4h-1V3h-1V2H3z"/>
+  <path fill="#00f0ff" d="M4 3h6v1H4V3zm0 2h8v1H4V5z"/>
+  <path fill="#b6ff00" d="M4 7h8v5H4V7z"/>
+  <path fill="#ffe600" d="M5 8h2v2H5V8zm2 2h2v1H7v-1z"/>
+  <path fill="#ffe600" d="M6 13h4v1H6v-1z"/>
+</svg>

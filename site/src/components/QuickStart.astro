@@ -1,0 +1,188 @@
+---
+import PixelIcon from './PixelIcon.astro';
+
+const step1Cmd = `git clone https://github.com/svachmic/gbkt.git
+cd gbkt
+mise install  # Installs JDK 21 + GBDK-2020 4.5.0`;
+
+const step2Gradle = `plugins {
+    kotlin("jvm") version "2.3.0"
+    id("io.github.gbkt")
+}
+
+gbkt {
+    game("MyGameKt::myFirstGame")
+    assets("res")
+    outputName.set("hello")
+}`;
+
+const step3Run = `./gradlew buildRom     # -> build/gbkt/output/hello.gb
+./gradlew runEmulator  # Boots straight into mGBA`;
+---
+
+<section id="quickstart" class="section">
+  <div class="container">
+    <span class="section-eyebrow">
+      <PixelIcon name="terminal" size={16} />
+      QUICK START
+    </span>
+    <h2 class="section-title">BOOT YOUR FIRST ROM IN 60 SECONDS</h2>
+    <p class="section-lead">
+      Need Java 21 and GBDK-2020? Our repo ships with <code>mise.toml</code> so one command installs
+      the entire toolchain and exports <code>GBDK_HOME</code> automatically.
+    </p>
+
+    <ol class="steps-grid">
+      <li class="step-card pixel-card">
+        <div class="step-header">
+          <span class="step-badge">01 · TOOLCHAIN</span>
+          <button
+            type="button"
+            class="step-copy"
+            data-copy-text={step1Cmd}
+            aria-label="Copy toolchain installation commands"
+          >
+            <span class="icon-copy"><PixelIcon name="copy" size={14} /></span>
+            <span class="icon-check" hidden><PixelIcon name="check" size={14} /></span>
+            <span class="copy-label">Copy</span>
+          </button>
+        </div>
+        <h3>Clone &amp; Install GBDK</h3>
+        <pre class="code-block"><code><span class="tok-fn">git</span> clone https://github.com/svachmic/gbkt.git
+<span class="tok-fn">cd</span> gbkt
+<span class="tok-fn">mise</span> install <span class="tok-com"># JDK 21 + GBDK-2020</span></code></pre>
+      </li>
+
+      <li class="step-card pixel-card">
+        <div class="step-header">
+          <span class="step-badge">02 · GRADLE DSL</span>
+          <button
+            type="button"
+            class="step-copy"
+            data-copy-text={step2Gradle}
+            aria-label="Copy build.gradle.kts configuration"
+          >
+            <span class="icon-copy"><PixelIcon name="copy" size={14} /></span>
+            <span class="icon-check" hidden><PixelIcon name="check" size={14} /></span>
+            <span class="copy-label">Copy</span>
+          </button>
+        </div>
+        <h3>Configure build.gradle.kts</h3>
+        <pre class="code-block"><code><span class="tok-fn">plugins</span> &#123;
+  <span class="tok-fn">kotlin</span>(<span class="tok-str">"jvm"</span>) version <span class="tok-str">"2.3.0"</span>
+  <span class="tok-fn">id</span>(<span class="tok-str">"io.github.gbkt"</span>)
+&#125;
+
+<span class="tok-fn">gbkt</span> &#123;
+  <span class="tok-fn">game</span>(<span class="tok-str">"MyGameKt::myFirstGame"</span>)
+  <span class="tok-fn">assets</span>(<span class="tok-str">"res"</span>)
+  outputName.<span class="tok-fn">set</span>(<span class="tok-str">"hello"</span>)
+&#125;</code></pre>
+      </li>
+
+      <li class="step-card pixel-card">
+        <div class="step-header">
+          <span class="step-badge">03 · SHIP SILICON</span>
+          <button
+            type="button"
+            class="step-copy"
+            data-copy-text={step3Run}
+            aria-label="Copy buildRom and runEmulator commands"
+          >
+            <span class="icon-copy"><PixelIcon name="copy" size={14} /></span>
+            <span class="icon-check" hidden><PixelIcon name="check" size={14} /></span>
+            <span class="copy-label">Copy</span>
+          </button>
+        </div>
+        <h3>Compile &amp; Launch ROM</h3>
+        <pre class="code-block"><code><span class="tok-com"># Generate C and link .gb ROM</span>
+./gradlew <span class="tok-fn">buildRom</span>
+
+<span class="tok-com"># Boot directly in mGBA</span>
+./gradlew <span class="tok-fn">runEmulator</span>
+
+<span class="tok-com"># Output -> build/gbkt/output/hello.gb</span></code></pre>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 960px) {
+    .steps-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .step-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    background: var(--bg-raised);
+    border-block-end: 3px solid var(--border-hard);
+  }
+
+  .step-badge {
+    font-family: var(--font-pixel);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent-yellow);
+  }
+
+  :root[data-palette='y2k'] .step-badge {
+    color: var(--ink-primary);
+  }
+
+  .step-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-block-size: 30px;
+    padding: 0.2rem 0.55rem;
+    background: var(--accent-lime);
+    color: var(--ink-on-accent);
+    border: 2px solid var(--border-hard);
+    font-family: var(--font-pixel);
+    font-size: 0.65rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .step-copy:hover {
+    background: var(--accent-yellow);
+  }
+
+  .step-card h3 {
+    margin: 0;
+    padding: 0.95rem 1.1rem 0.8rem;
+    font-family: var(--font-body);
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    background: var(--bg-surface);
+    border-block-end: 2px solid var(--border-frame);
+  }
+
+  .step-card .code-block {
+    flex: 1;
+    font-size: 0.84rem;
+  }
+</style>

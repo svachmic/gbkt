@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="GBC Palettes">
+  <path fill="#f8f7ff" d="M1 2h14v12H1V2zm1 1v10h12V3H2z"/>
+  <path fill="#b6ff00" d="M3 4h5v4H3V4z"/>
+  <path fill="#00f0ff" d="M8 4h5v4H8V4z"/>
+  <path fill="#ffe600" d="M3 8h5v4H3V8z"/>
+  <path fill="#f8f7ff" d="M8 8h5v4H8V8z"/>
+</svg>
