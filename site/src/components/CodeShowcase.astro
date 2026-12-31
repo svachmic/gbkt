@@ -29,7 +29,7 @@ const tabs: CodeTab[] = [
         sprite(res("sprites/player.png")) { size(8, 16) }
     }
 
-    start = scene("gameplay") {
+    val gameplay by scene {
         enter { clear(); showSprites() }
 
         frame {
@@ -38,6 +38,8 @@ const tabs: CodeTab[] = [
             runIf(buttons.a.pressed) { score += 10 }
         }
     }
+
+    start = gameplay
 }`,
     kotlinHtml: `<span class="tok-kw">val</span> myGame = <span class="tok-fn">game</span>(<span class="tok-str">"MyGame"</span>) {
   <span class="tok-kw">var</span> score <span class="tok-kw">by</span> <span class="tok-fn">u16Var</span>(<span class="tok-num">0</span>)
@@ -47,7 +49,7 @@ const tabs: CodeTab[] = [
     <span class="tok-fn">sprite</span>(<span class="tok-fn">res</span>(<span class="tok-str">"sprites/player.png"</span>)) { <span class="tok-fn">size</span>(<span class="tok-num">8</span>, <span class="tok-num">16</span>) }
   }
 
-  start = <span class="tok-fn">scene</span>(<span class="tok-str">"gameplay"</span>) {
+  <span class="tok-kw">val</span> gameplay <span class="tok-kw">by</span> <span class="tok-fn">scene</span> {
     <span class="tok-fn">enter</span> { <span class="tok-fn">clear</span>(); <span class="tok-fn">showSprites</span>() }
 
     <span class="tok-fn">frame</span> {
@@ -56,6 +58,8 @@ const tabs: CodeTab[] = [
       <span class="tok-fn">runIf</span>(buttons.a.pressed) { score += <span class="tok-num">10</span> }
     }
   }
+
+  start = gameplay
 }`,
     cHtml: `<span class="tok-com">// What you DON'T have to hand-write in GBDK C:</span>
 <span class="tok-type">uint16_t</span> score = <span class="tok-num">0</span>;
@@ -208,7 +212,10 @@ VBK_REG = <span class="tok-num">0</span>; <span class="tok-com">// Keep dungeon 
         target(GbcTarget.GBC_COMPATIBLE)
     }
 
+    val gameplay by scene()
+
     platformerPhysics {
+        scene(gameplay)
         gravity(2)
         jumpForce(8)
         terminalVelocity(12)
@@ -222,8 +229,11 @@ VBK_REG = <span class="tok-num">0</span>; <span class="tok-com">// Keep dungeon 
     <span class="tok-fn">target</span>(<span class="tok-type">GbcTarget</span>.GBC_COMPATIBLE)
   }
 
+  <span class="tok-kw">val</span> gameplay <span class="tok-kw">by</span> <span class="tok-fn">scene</span>()
+
   <span class="tok-com">// romBanks auto-derived by BankingAnalysisPass!</span>
   <span class="tok-fn">platformerPhysics</span> {
+    <span class="tok-fn">scene</span>(gameplay)
     <span class="tok-fn">gravity</span>(<span class="tok-num">2</span>)
     <span class="tok-fn">jumpForce</span>(<span class="tok-num">8</span>)
     <span class="tok-fn">terminalVelocity</span>(<span class="tok-num">12</span>)

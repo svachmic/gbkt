@@ -436,7 +436,7 @@ import PixelIcon from './PixelIcon.astro';
     function triggerJump() {
       if (mode === 'boot') {
         mode = 'play';
-        setDsl('start = scene("gameplay") { ... }');
+        setDsl('val gameplay by scene { ... }');
         playChiptune(523, 784, 0.12);
         return;
       }
@@ -463,7 +463,7 @@ import PixelIcon from './PixelIcon.astro';
         setDsl('config { target(GbcTarget.GBC_COMPATIBLE) }');
       } else {
         mode = 'play';
-        setDsl('goto(gameplayScene)');
+        setDsl('navigate(gameplay)');
       }
       playChiptune(660, 880, 0.07);
     }
